@@ -38,20 +38,27 @@ let cardX = 0;
 let cardY = 0;
 
 // Add event listeners for dragging
-cardRect.on('mousedown', startDrag);
-cardRect.on('touchstart', startDrag);
+document.addEventListener('mousedown', startDrag);
+document.addEventListener('touchstart', startDrag);
 
 // Function to handle drag start event
 function startDrag(event) {
-  // Get the initial position of the card
-  cardX = event.clientX || event.touches[0].clientX;
-  cardY = event.clientY || event.touches[0].clientY;
 
-  // Add event listeners for drag move and drag end events
-  document.addEventListener('mousemove', doDrag);
-  document.addEventListener('touchmove', doDrag);
-  document.addEventListener('mouseup', endDrag);
-  document.addEventListener('touchend', endDrag);
+  // Ensure that dragging starts only when card is clicked
+  if (event.target === cardRect.node) {
+
+    event.preventDefault();
+
+    // Get the initial position of the card
+    cardX = event.clientX || event.touches[0].clientX;
+    cardY = event.clientY || event.touches[0].clientY;
+
+    // Add event listeners for drag move and drag end events
+    document.addEventListener('mousemove', doDrag);
+    document.addEventListener('touchmove', doDrag);
+    document.addEventListener('mouseup', endDrag);
+    document.addEventListener('touchend', endDrag);
+  }
 }
 
 // Function to handle drag move event
@@ -70,6 +77,13 @@ function doDrag(event) {
   // Update the current position of the card
   cardX = newX;
   cardY = newY;
+
+  // Update the SVG canvas size to fit the entire card
+  const cardBox = cardGroup.bbox();
+  const newWidth = cardBox.x2 + Math.abs(cardBox.x);
+  const newHeight = cardBox.y2 + Math.abs(cardBox.y);
+  draw.size(newWidth, newHeight);
+
 }
 
 // Function to handle drag end event
