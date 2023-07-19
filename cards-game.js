@@ -57,15 +57,15 @@ class Card {
   get getSpeed() {
     return this.#stats[2];
   }
-
+  
 }
 
 
 // Select the game board
-const gameBoard = document.getElementById('game-board');
+const gameBoard = document.getElementById('game');
 
 // Create an SVG.js instance and specify the container element
-const draw = SVG().addTo('#game-board').size(200, 300);
+const draw = SVG().addTo('#game').size(200, 300);
 
 /**
  * This function create a card with SVG, given the necessary parameters.
@@ -74,10 +74,10 @@ const draw = SVG().addTo('#game-board').size(200, 300);
  * @param {Card} card The card to create
  * @returns {Card} The created card
  */
-function createCard(x, y, card) {
+function createCard(card, x, y) {
 
   // Create the card group
-  const cardGroup = draw.group().move(x, y);
+  const cardGroup = draw.group();
 
 
   // Create background gradient
@@ -89,41 +89,44 @@ function createCard(x, y, card) {
     });
 
   // Create the card rectangle
-  const cardRect = draw.rect(200, 300);
+  const cardRect = draw.rect(100, 150);
   cardRect.fill(gradient);
-  cardRect.stroke({color: 'black', width: 4});
+  cardRect.stroke({color: 'black', width: 2});
   cardGroup.add(cardRect);
 
 
   // Create the text for name and type of the card
-  const cardType = draw.text(card.getType).move(10, 5).font({family: 'cursive', size: 20, weight: 'bold'})
-  const cardName = draw.text(card.getName).move(10, 160).font({family: 'cursive', size: 26, weight: 'bold'})
+  const cardType = draw.text(card.getType).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
+  const cardName = draw.text(card.getName).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
   cardGroup.add(cardType);
   cardGroup.add(cardName);
 
 
   // Create the image for the card
   const cardImage = draw.image(card.getImage);
-  cardImage.move(20, -10);
-  cardImage.size(160, 200);
+  cardImage.move(10, -5);
+  cardImage.size(80, 100);
   cardGroup.add(cardImage);
 
   // Create the text content for the card statistics
-  const hpText = draw.text(card.getHP).move(10, 200).font({ size: 16});
-  const attackText = draw.text(card.getAttack).move(10, 230).font({ size: 16});
-  const speedText = draw.text(card.getSpeed).move(10, 260).font({ size: 16 });
+  const hpText = draw.text(card.getHP).move(5, 100).font({ size: 8});
+  const attackText = draw.text(card.getAttack).move(5, 115).font({ size: 8});
+  const speedText = draw.text(card.getSpeed).move(5, 130).font({ size: 8});
   cardGroup.add(hpText);
   cardGroup.add(attackText);
   cardGroup.add(speedText);
 
-  // Position the card elements based on the provided x and y coordinates
-  cardRect.attr({x, y});
-  cardType.attr({x: x + 10, y: y + 20});
-  cardName.attr({x: x + 10, y: y + 180});
-  cardImage.attr({ x: x + 10, y: y - 10 });
-  hpText.attr({ x: x + 20, y: y + 220 });
-  attackText.attr({ x: x + 20, y: y + 240 });
-  speedText.attr({ x: x + 20, y: y + 260 });
+  if (x !== null && y !== null) {
+    // Position the card elements based on the provided x and y coordinates
+    cardRect.attr({x, y});
+    cardType.attr({x: x + 10, y: y + 20});
+    cardName.attr({x: x + 10, y: y + 180});
+    cardImage.attr({ x: x + 10, y: y - 10 });
+    hpText.attr({ x: x + 20, y: y + 220 });
+    attackText.attr({ x: x + 20, y: y + 240 });
+    speedText.attr({ x: x + 20, y: y + 260 });
+  }
+
 
    // Update the SVG canvas size to fit the entire card
    const cardBox = cardGroup.bbox();
@@ -135,73 +138,80 @@ function createCard(x, y, card) {
   draw.add(cardGroup);
 
   // Return the card
-  return { cardGroup, hpText, attackText, speedText };
+  return cardGroup;
 }
 
-// Variable to keep track of the current card being dragged
-let currentCard = null;
-
-// Function to handle drag start event
-function startDrag(event) {
-  event.preventDefault();
-
-    // Set the current card being dragged based on the event target
-    currentCard = deck.find((card) => card.cardGroup.node === event.target);
-
-    // If the currentCard is not found in the deck, do nothing
-    if (!currentCard) return;
-
-    // Get the initial position of the card
-    cardX = event.clientX || event.touches[0].clientX;
-    cardY = event.clientY || event.touches[0].clientY;
-
-    // Add event listeners for drag move and drag end events
-    document.addEventListener('mousemove', doDrag);
-    document.addEventListener('touchmove', doDrag);
-    document.addEventListener('mouseup', endDrag);
-    document.addEventListener('touchend', endDrag);
-  }
-
-// Function to handle drag move event
-function doDrag(event) {
-  event.preventDefault();
-
-  // Calculate the distance moved by the mouse or touch
-  const newX = event.clientX || event.touches[0].clientX;
-  const newY = event.clientY || event.touches[0].clientY;
-  const deltaX = newX - cardX;
-  const deltaY = newY - cardY;
-
-  // Update the card position
-  currentCard.cardGroup.dmove(deltaX, deltaY);
-
-  // Update the current position of the card
-  cardX = newX;
-  cardY = newY;
-
-  // Update the SVG canvas size to fit the entire card
-  const cardBox = currentCard.cardGroup.bbox();
-  const newWidth = cardBox.x2 + Math.abs(cardBox.x);
-  const newHeight = cardBox.y2 + Math.abs(cardBox.y);
-  draw.size(newWidth, newHeight);
-
-}
-
-// Function to handle drag end event
-function endDrag() {
-  // Remove the event listeners for drag move and drag end events
-  document.removeEventListener('mousemove', doDrag);
-  document.removeEventListener('touchmove', doDrag);
-  document.removeEventListener('mouseup', endDrag);
-  document.removeEventListener('touchend', endDrag);
-}
 
 // Function to graphically update a statistic value
 function updateStatValue(statText, newValue) {
   statText.text(`${statText.text().split(':')[0]}: ${newValue}`);
 }
 
+// Function to change the size of the card based on given factor
+function resizeCardByFactor(card, factor) {
+  const currentWidth = card.cardGroup.width();
+  const currentHeight = card.cardGroup.height();
+  
+  const newWidth = currentWidth * factor;
+  const newHeight = currentHeight * factor;
+  
+  card.cardGroup.size(newWidth, newHeight);
+}
 
+// Function to create an SVG container for the player area and append the card group
+function createPlayerArea(playerAreaId, cardGroup) {
+  const playerArea = SVG().addTo(`#${playerAreaId}`).size(800, 150);
+  playerArea.add(cardGroup);
+}
+
+
+// Function to populate the player area with cards
+function populatePlayerArea(playerAreaId, cards) {
+  const cardWidth = 100;
+  const cardHeight = 150;
+  const spacing = 10;
+
+  let x = 10;
+  let y = 10;
+
+  cards.forEach((card) => {
+    const cardGroup = createCard(card, x, y);
+    createPlayerArea(playerAreaId, cardGroup);
+
+    // Calculate the position for the next card
+    x += cardWidth + spacing;
+
+    // Reset the x position and move to the next row if needed
+    if (x + cardWidth + spacing > window.innerWidth) {
+      x = 10;
+      y += cardHeight + spacing;
+    }
+  });
+
+  // Calculate the total height required to fit all the cards
+  const totalHeight = y + cardHeight + spacing;
+
+  // Update the SVG canvas size to fit all the cards
+  draw.size(window.innerWidth, totalHeight);
+}
+
+
+const player1Cards = [
+  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
+  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60'])
+];
+
+const player2Cards = [
+  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
+  new Card('Corruption', 'illustrations/Witch.png', 'Craazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?'])
+];
+
+// Populate the player areas with cards
+populatePlayerArea('player', player1Cards);
+populatePlayerArea('other-player', player2Cards);
+
+/**
 const card1 = createCard(0, 0, new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']));
 
 const card2 = createCard(250, 0, new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50']));
@@ -216,11 +226,7 @@ const card6 = createCard(250, 400, new Card('Nemesis', 'illustrations/doppelgang
 
 const card7 = createCard(500, 400, new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']));
 
-const card8 = createCard(750, 400, new Card('Corruption', 'illustrations/witch-placeholder.jpg', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']));
+const card8 = createCard(750, 400, new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']));
 
 const deck = [card1, card2, card3, card4, card5, card6, card7 ,card8];
-
-for (let i = 0; i < deck.length; i++) {
-  deck[i].cardGroup.on('mousedown', startDrag);
-  deck[i].cardGroup.on('touchstart', startDrag);
-}
+*/
