@@ -88,8 +88,11 @@ function createCard(card, x, y) {
       });
     });
 
+    let cardWidth = 100;
+    let cardHeight = 150;
+
   // Create the card rectangle
-  const cardRect = draw.rect(100, 150);
+  const cardRect = draw.rect(cardWidth, cardHeight);
   cardRect.fill(gradient);
   cardRect.stroke({color: 'black', width: 2});
   cardGroup.add(cardRect);
@@ -104,8 +107,13 @@ function createCard(card, x, y) {
 
   // Create the image for the card
   const cardImage = draw.image(card.getImage);
-  cardImage.move(10, -5);
-  cardImage.size(80, 100);
+  let imageWidth = 80;
+  let imageHeight = 100;
+  //Compute x to center the image
+  let imageX = cardWidth / 2 - imageWidth / 2;
+  let imageY = -5;
+  cardImage.move(imageX, imageY);
+  cardImage.size(imageWidth, imageHeight);
   cardGroup.add(cardImage);
 
   // Create the text content for the card statistics
@@ -119,20 +127,22 @@ function createCard(card, x, y) {
   if (x !== null && y !== null) {
     // Position the card elements based on the provided x and y coordinates
     cardRect.attr({x, y});
-    cardType.attr({x: x + 10, y: y + 20});
-    cardName.attr({x: x + 10, y: y + 180});
-    cardImage.attr({ x: x + 10, y: y - 10 });
-    hpText.attr({ x: x + 20, y: y + 220 });
-    attackText.attr({ x: x + 20, y: y + 240 });
-    speedText.attr({ x: x + 20, y: y + 260 });
+    cardType.attr({x: x + 5, y: y + 10});
+    cardName.attr({x: x + 5, y: y + 90});
+    cardImage.attr({ x: x + 8.5, y: y - 5 });
+    hpText.attr({ x: x + 10, y: y + 110 });
+    attackText.attr({ x: x + 10, y: y + 120 });
+    speedText.attr({ x: x + 10, y: y + 130 });
+  
+
+
+    // Update the SVG canvas size to fit the entire card
+    const cardBox = cardGroup.bbox();
+    const newWidth = cardBox.x2 + Math.abs(cardBox.x);
+    const newHeight = cardBox.y2 + Math.abs(cardBox.y);
+    draw.size(newWidth, newHeight);
+
   }
-
-
-   // Update the SVG canvas size to fit the entire card
-   const cardBox = cardGroup.bbox();
-   const newWidth = cardBox.x2 + Math.abs(cardBox.x);
-   const newHeight = cardBox.y2 + Math.abs(cardBox.y);
-   draw.size(newWidth, newHeight);
 
   // Add the card group to the SVG document
   draw.add(cardGroup);
@@ -158,11 +168,6 @@ function resizeCardByFactor(card, factor) {
   card.cardGroup.size(newWidth, newHeight);
 }
 
-// Function to create an SVG container for the player area and append the card group
-function createPlayerArea(playerAreaId, cardGroup) {
-  const playerArea = SVG().addTo(`#${playerAreaId}`).size(800, 150);
-  playerArea.add(cardGroup);
-}
 
 
 // Function to populate the player area with cards
@@ -174,9 +179,11 @@ function populatePlayerArea(playerAreaId, cards) {
   let x = 10;
   let y = 10;
 
+  const playerArea = SVG().addTo(`#${playerAreaId}`).size(800, 150);
+
   cards.forEach((card) => {
     const cardGroup = createCard(card, x, y);
-    createPlayerArea(playerAreaId, cardGroup);
+    playerArea.add(cardGroup);
 
     // Calculate the position for the next card
     x += cardWidth + spacing;
@@ -203,7 +210,7 @@ const player1Cards = [
 
 const player2Cards = [
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
-  new Card('Corruption', 'illustrations/Witch.png', 'Craazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
+  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
   new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?'])
 ];
 
