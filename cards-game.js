@@ -77,7 +77,7 @@ const draw = SVG().addTo('#game').size(200, 300);
 function createCard(card, x, y) {
 
   // Create the card group
-  const cardGroup = draw.group();
+  const cardGroup = draw.group().addClass('card');
 
 
   // Create background gradient
@@ -97,7 +97,6 @@ function createCard(card, x, y) {
   cardRect.stroke({color: 'black', width: 2});
   cardGroup.add(cardRect);
 
-
   // Create the text for name and type of the card
   const cardType = draw.text(card.getType).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
   const cardName = draw.text(card.getName).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
@@ -109,7 +108,7 @@ function createCard(card, x, y) {
   const cardImage = draw.image(card.getImage);
   let imageWidth = 80;
   let imageHeight = 100;
-  //Compute x to center the image
+  // Compute x to center the image
   let imageX = cardWidth / 2 - imageWidth / 2;
   let imageY = -5;
   cardImage.move(imageX, imageY);
@@ -144,11 +143,27 @@ function createCard(card, x, y) {
 
   }
 
+
   // Add the card group to the SVG document
   draw.add(cardGroup);
 
-  // Return the card
+  // Add event listeners to increase card size when cursor is over the element
+  cardGroup.on('mouseenter', () => enlargeCard(cardGroup));
+  cardGroup.on('mouseleave', () => reduceCard(cardGroup));
+
+  // Return the card group of the card
   return cardGroup;
+}
+
+ // Function to change the size of the card based on given factor
+ function resizeCardByFactor(cardGroup, factor) {
+  const currentWidth = cardGroup.width();
+  const currentHeight = cardGroup.height();
+  
+  const newWidth = currentWidth * factor;
+  const newHeight = currentHeight * factor;
+  
+  cardGroup.size(newWidth, newHeight);
 }
 
 
@@ -156,18 +171,6 @@ function createCard(card, x, y) {
 function updateStatValue(statText, newValue) {
   statText.text(`${statText.text().split(':')[0]}: ${newValue}`);
 }
-
-// Function to change the size of the card based on given factor
-function resizeCardByFactor(card, factor) {
-  const currentWidth = card.cardGroup.width();
-  const currentHeight = card.cardGroup.height();
-  
-  const newWidth = currentWidth * factor;
-  const newHeight = currentHeight * factor;
-  
-  card.cardGroup.size(newWidth, newHeight);
-}
-
 
 
 // Function to populate the player area with cards
@@ -177,24 +180,25 @@ function populatePlayerArea(playerAreaId, cards) {
   const spacing = 10;
 
   let x = 10;
-  let y = 10;
+  let y = 0;
 
-  const playerArea = SVG().addTo(`#${playerAreaId}`).size(800, 150);
+  const playerArea = SVG().addTo(`#${playerAreaId}`).size(1000, 450);
 
-  cards.forEach((card) => {
-    const cardGroup = createCard(card, x, y);
+  for (let i = cards.length - 1; i >= 0; i--) {
+    const cardGroup = createCard(cards[i], x, y);
     playerArea.add(cardGroup);
 
     // Calculate the position for the next card
     x += cardWidth + spacing;
 
     // Reset the x position and move to the next row if needed
+    // (should not be needed)
     if (x + cardWidth + spacing > window.innerWidth) {
       x = 10;
       y += cardHeight + spacing;
     }
-  });
-
+  }
+  
   // Calculate the total height required to fit all the cards
   const totalHeight = y + cardHeight + spacing;
 
@@ -204,36 +208,46 @@ function populatePlayerArea(playerAreaId, cards) {
 
 
 const player1Cards = [
+  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
+  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?']),
   new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
-  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60'])
+  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']),
+  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']),
+  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']),
+  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50'])
 ];
 
 const player2Cards = [
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?']),
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
+  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50']),
+  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
+  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']),
+  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']),
   new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
-  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?'])
+  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']),
+  
 ];
 
 // Populate the player areas with cards
 populatePlayerArea('player', player1Cards);
 populatePlayerArea('other-player', player2Cards);
 
-/**
-const card1 = createCard(0, 0, new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']));
 
-const card2 = createCard(250, 0, new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50']));
+// Function to enlarge the card when cursor is over
+function enlargeCard(cardGroup) {
 
-const card3 = createCard(500, 0, new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']));
+  cardGroup.move(cardGroup.x(), cardGroup.y());
+  resizeCardByFactor(cardGroup, 1.5);
+  cardGroup.attr('class', 'enlarged');
+}
 
-const card4 = createCard(750, 0, new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']));
+// Function to resize the card to the original size
+// when the cursor is somewhere else
+function reduceCard(cardGroup) {
 
-const card5 = createCard(0, 400, new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']));
-
-const card6 = createCard(250, 400, new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?']));
-
-const card7 = createCard(500, 400, new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']));
-
-const card8 = createCard(750, 400, new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']));
-
-const deck = [card1, card2, card3, card4, card5, card6, card7 ,card8];
-*/
+  resizeCardByFactor(cardGroup, 2/3);
+  cardGroup.move(cardGroup.x(), cardGroup.y());
+  cardGroup.attr('class', 'card');
+}

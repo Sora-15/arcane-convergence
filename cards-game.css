@@ -13,11 +13,12 @@ h1 {
 #game {
   display: flex;
   flex-direction: column;
-  align-items: center; 
+  align-items: center;
+  
 }
 
 #player, #other-player {
-  width: 800px;
+  width: 900px;
   height: 150px;
   background-color: #B8860B;
   border: 2px solid #333;
@@ -25,10 +26,24 @@ h1 {
   padding: 10px;
 }
 
-#board {
+.board {
   width: 900px;
-  height: 600px; 
+  height: 300px; 
   background-color: #d3d3d3;
   border: 2px solid #333;
-  margin: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+  z-index: -999;
+}
+
+#player-board {
+  margin-bottom: 10px;
+}
+
+#other-player-board {
+  margin-top: 10px;
+}
+
+.enlarged {
+  z-index: 999;
 }
