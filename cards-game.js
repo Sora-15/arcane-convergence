@@ -23,6 +23,8 @@ class Card {
   //The statistics of the card
   #stats = ['HP: -1', 'Attack: -1', 'Speed: -1'];
 
+  #id = Card.generateId();
+
   constructor(type, image, name, stats) {
     this.#type = type;
     this.#image = image;
@@ -57,7 +59,15 @@ class Card {
   get getSpeed() {
     return this.#stats[2];
   }
+
+  get getId() {
+    return this.#id;
+  }
   
+  // Method to generate a unique identifier for each card
+  static generateId() {
+    return Math.random().toString(36).substring(2) + Date.now().toString(36);
+  }
 }
 
 
@@ -143,6 +153,7 @@ function createCard(card, x, y) {
 
   }
 
+  cardGroup.data('cardId', card.getId);
 
   // Add the card group to the SVG document
   draw.add(cardGroup);
@@ -238,7 +249,6 @@ populatePlayerArea('other-player', player2Cards);
 // Function to enlarge the card when cursor is over
 function enlargeCard(cardGroup) {
 
-  cardGroup.move(cardGroup.x(), cardGroup.y());
   resizeCardByFactor(cardGroup, 1.5);
   cardGroup.attr('class', 'enlarged');
 }
@@ -248,6 +258,5 @@ function enlargeCard(cardGroup) {
 function reduceCard(cardGroup) {
 
   resizeCardByFactor(cardGroup, 2/3);
-  cardGroup.move(cardGroup.x(), cardGroup.y());
   cardGroup.attr('class', 'card');
 }
