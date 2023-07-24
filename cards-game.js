@@ -81,10 +81,10 @@ const draw = SVG().addTo('#game').size(200, 300);
  * This function create a card with SVG, given the necessary parameters.
  * @param {Number} x The x coordinate to place the card
  * @param {Number} y The y coordinate to place the card
- * @param {Card} card The card to create
+ * @param {Card} card The card to draw
  * @returns {Card} The created card
  */
-function createCard(card, x, y) {
+function drawCard(card, x, y) {
 
   // Create the card group
   const cardGroup = draw.group().addClass('card');
@@ -196,7 +196,7 @@ function populatePlayerArea(playerAreaId, cards) {
   const playerArea = SVG().addTo(`#${playerAreaId}`).size(1000, 450);
 
   for (let i = cards.length - 1; i >= 0; i--) {
-    const cardGroup = createCard(cards[i], x, y);
+    const cardGroup = drawCard(cards[i], x, y);
     playerArea.add(cardGroup);
 
     // Calculate the position for the next card
