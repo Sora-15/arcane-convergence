@@ -82,7 +82,7 @@ const draw = SVG().addTo('#game').size(200, 300);
  * @param {Number} x The x coordinate to place the card
  * @param {Number} y The y coordinate to place the card
  * @param {Card} card The card to draw
- * @returns {Card} The created card
+ * @returns The created cardGroup
  */
 function drawCard(card, x, y) {
 
@@ -105,13 +105,10 @@ function drawCard(card, x, y) {
   const cardRect = draw.rect(cardWidth, cardHeight);
   cardRect.fill(gradient);
   cardRect.stroke({color: 'black', width: 2});
-  cardGroup.add(cardRect);
 
   // Create the text for name and type of the card
   const cardType = draw.text(card.getType).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
   const cardName = draw.text(card.getName).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
-  cardGroup.add(cardType);
-  cardGroup.add(cardName);
 
 
   // Create the image for the card
@@ -123,15 +120,22 @@ function drawCard(card, x, y) {
   let imageY = -5;
   cardImage.move(imageX, imageY);
   cardImage.size(imageWidth, imageHeight);
-  cardGroup.add(cardImage);
 
   // Create the text content for the card statistics
   const hpText = draw.text(card.getHP).move(5, 100).font({ size: 8});
   const attackText = draw.text(card.getAttack).move(5, 115).font({ size: 8});
   const speedText = draw.text(card.getSpeed).move(5, 130).font({ size: 8});
+
+
+  // Add everything to the cardGroup
+  cardGroup.add(cardRect);
+  cardGroup.add(cardType);
+  cardGroup.add(cardName);
+  cardGroup.add(cardImage);
   cardGroup.add(hpText);
   cardGroup.add(attackText);
   cardGroup.add(speedText);
+
 
   if (x !== null && y !== null) {
     // Position the card elements based on the provided x and y coordinates
@@ -142,14 +146,6 @@ function drawCard(card, x, y) {
     hpText.attr({ x: x + 10, y: y + 110 });
     attackText.attr({ x: x + 10, y: y + 120 });
     speedText.attr({ x: x + 10, y: y + 130 });
-  
-
-
-    // Update the SVG canvas size to fit the entire card
-    const cardBox = cardGroup.bbox();
-    const newWidth = cardBox.x2 + Math.abs(cardBox.x);
-    const newHeight = cardBox.y2 + Math.abs(cardBox.y);
-    draw.size(newWidth, newHeight);
 
   }
 
@@ -161,6 +157,7 @@ function drawCard(card, x, y) {
   // Add event listeners to increase card size when cursor is over the element
   cardGroup.on('mouseenter', () => enlargeCard(cardGroup));
   cardGroup.on('mouseleave', () => reduceCard(cardGroup));
+
 
   // Return the card group of the card
   return cardGroup;
@@ -193,28 +190,65 @@ function populatePlayerArea(playerAreaId, cards) {
   let x = 10;
   let y = 0;
 
-  const playerArea = SVG().addTo(`#${playerAreaId}`).size(1000, 450);
+  const playerArea = SVG().addTo(`#${playerAreaId}`).size(1000, 250);
 
   for (let i = cards.length - 1; i >= 0; i--) {
     const cardGroup = drawCard(cards[i], x, y);
     playerArea.add(cardGroup);
+    cardGroup.data('cardX', x);
+    cardGroup.data('cardY', y);
 
     // Calculate the position for the next card
     x += cardWidth + spacing;
 
-    // Reset the x position and move to the next row if needed
-    // (should not be needed)
-    if (x + cardWidth + spacing > window.innerWidth) {
-      x = 10;
-      y += cardHeight + spacing;
+    //Add event listener to place card on board when clicked
+    let boardAreaId;
+    if (playerAreaId === 'player') {
+      boardAreaId = 'player-board';
+
+    } else {
+      boardAreaId = 'other-player-board';
     }
+
+    cardGroup.on('click', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
+    cardGroup.on('touch', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
   }
   
-  // Calculate the total height required to fit all the cards
-  const totalHeight = y + cardHeight + spacing;
+}
 
-  // Update the SVG canvas size to fit all the cards
-  draw.size(window.innerWidth, totalHeight);
+
+// Function to get the cardGroup from the provided cardID
+function getCardGroupFromId(cardId) {
+  draw.findOne(`[data-card-id="${cardId}"]`);
+}
+
+
+// Function to place a card on the board
+function placeOnBoard(playerArea, boardAreaId, cardGroup) {
+  const boardArea = SVG(`#${boardAreaId}`);
+
+  // Check if the board area already contains an SVG canvas
+  const existingSvg = boardArea.get(0);
+
+  if (existingSvg) {
+    const existingCard = existingSvg.findOne('.card');
+
+    // Check if the board already has a card
+    if (existingCard) {
+      existingCard.remove();
+      playerArea.add(existingCard);
+      resizeCardByFactor(existingCard, 0.5);
+      existingCard.move(existingCard.data('cardX'), existingCard.data('cardY'));
+    }
+    existingSvg.add(cardGroup);
+
+  } else {
+    const newSvg = SVG().addTo(`#${boardAreaId}`).size(1000, 350);
+    newSvg.add(cardGroup);
+  }
+  
+  cardGroup.move(340, 0);
+  resizeCardByFactor(cardGroup, 2);
 }
 
 
