@@ -36,32 +36,51 @@ class Card {
     }
   }
 
-  get getType() {
+  get type() {
     return this.#type;
   }
 
-  get getImage() {
+  get image() {
     return this.#image;
   }
 
-  get getName() {
+  get name() {
     return this.#name;
   }
 
-  get getHP() {
+  get HP() {
+    return parseInt(this.#stats[0].split(':')[1]);
+  }
+
+  get attack() {
+    return parseInt(this.#stats[1].split(':')[1]);
+  }
+
+  get speed() {
+    return parseInt(this.#stats[2].split(':')[1]);
+  }
+
+  get HPText() {
     return this.#stats[0];
   }
 
-  get getAttack() {
+  get attackText() {
     return this.#stats[1];
   }
 
-  get getSpeed() {
+  get speedText() {
     return this.#stats[2];
   }
 
-  get getId() {
+  get id() {
     return this.#id;
+  }
+
+  set HP(newValue) {
+    if (newValue < 0) {
+      newValue = 0;
+    }
+    this.#stats[0] = `HP: ${newValue}`;
   }
   
   // Method to generate a unique identifier for each card
@@ -107,12 +126,12 @@ function drawCard(card, x, y) {
   cardRect.stroke({color: 'black', width: 2});
 
   // Create the text for name and type of the card
-  const cardType = draw.text(card.getType).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
-  const cardName = draw.text(card.getName).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
+  const cardType = draw.text(card.type).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
+  const cardName = draw.text(card.name).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
 
 
   // Create the image for the card
-  const cardImage = draw.image(card.getImage);
+  const cardImage = draw.image(card.image);
   let imageWidth = 80;
   let imageHeight = 100;
   // Compute x to center the image
@@ -122,9 +141,9 @@ function drawCard(card, x, y) {
   cardImage.size(imageWidth, imageHeight);
 
   // Create the text content for the card statistics
-  const hpText = draw.text(card.getHP).move(5, 100).font({ size: 8});
-  const attackText = draw.text(card.getAttack).move(5, 115).font({ size: 8});
-  const speedText = draw.text(card.getSpeed).move(5, 130).font({ size: 8});
+  const hpText = draw.text(card.HPText).move(5, 100).font({ size: 8});
+  const attackText = draw.text(card.attackText).move(5, 115).font({ size: 8});
+  const speedText = draw.text(card.speedText).move(5, 130).font({ size: 8});
 
 
   // Add everything to the cardGroup
@@ -149,7 +168,7 @@ function drawCard(card, x, y) {
 
   }
 
-  cardGroup.data('cardId', card.getId);
+  cardGroup.data('cardId', card.id);
 
   // Add the card group to the SVG document
   draw.add(cardGroup);
@@ -158,7 +177,7 @@ function drawCard(card, x, y) {
   cardGroup.on('mouseenter', () => enlargeCard(cardGroup));
   cardGroup.on('mouseleave', () => reduceCard(cardGroup));
 
-
+  //console.log(getCardById(cardGroup.data('cardId')).attackText);
   // Return the card group of the card
   return cardGroup;
 }
@@ -184,7 +203,6 @@ function updateStatValue(statText, newValue) {
 // Function to populate the player area with cards
 function populatePlayerArea(playerAreaId, cards) {
   const cardWidth = 100;
-  const cardHeight = 150;
   const spacing = 10;
 
   let x = 10;
@@ -216,9 +234,26 @@ function populatePlayerArea(playerAreaId, cards) {
   
 }
 
+// Function to get the card from the provided ID
+function getCardById(cardId) {
+  // Search in player1Cards
+  for (const card of player1Cards) {
+    if (card.id === cardId) {
+      return card;
+    }
+  }
+  
+  // Search in player2Cards
+  for (const card of player2Cards) {
+    if (card.id === cardId) {
+      return card;
+    }
+  }
+  console.log("Invalid ID");
+}
 
-// Function to get the cardGroup from the provided cardID
-function getCardGroupFromId(cardId) {
+// Function to get the cardGroup from the provided ID
+function getCardGroupById(cardId) {
   draw.findOne(`[data-card-id="${cardId}"]`);
 }
 
@@ -251,6 +286,21 @@ function placeOnBoard(playerArea, boardAreaId, cardGroup) {
   resizeCardByFactor(cardGroup, 2);
 }
 
+// Function to enlarge the card when cursor is over
+function enlargeCard(cardGroup) {
+
+  resizeCardByFactor(cardGroup, 1.5);
+  cardGroup.attr('class', 'enlarged');
+}
+
+// Function to resize the card to the original size
+// when the cursor is somewhere else
+function reduceCard(cardGroup) {
+
+  resizeCardByFactor(cardGroup, 2/3);
+  cardGroup.attr('class', 'card');
+}
+
 
 const player1Cards = [
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
@@ -278,19 +328,3 @@ const player2Cards = [
 // Populate the player areas with cards
 populatePlayerArea('player', player1Cards);
 populatePlayerArea('other-player', player2Cards);
-
-
-// Function to enlarge the card when cursor is over
-function enlargeCard(cardGroup) {
-
-  resizeCardByFactor(cardGroup, 1.5);
-  cardGroup.attr('class', 'enlarged');
-}
-
-// Function to resize the card to the original size
-// when the cursor is somewhere else
-function reduceCard(cardGroup) {
-
-  resizeCardByFactor(cardGroup, 2/3);
-  cardGroup.attr('class', 'card');
-}
