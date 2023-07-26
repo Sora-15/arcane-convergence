@@ -48,6 +48,10 @@ class Card {
     return this.#name;
   }
 
+  get stats() {
+    return this.#stats;
+  }
+
   get HP() {
     return parseInt(this.#stats[0].split(':')[1]);
   }
@@ -90,11 +94,8 @@ class Card {
 }
 
 
-// Select the game board
-const gameBoard = document.getElementById('game');
-
 // Create an SVG.js instance and specify the container element
-const draw = SVG().addTo('#game').size(200, 300);
+const draw = SVG().addTo('#game').size(0, 0);
 
 /**
  * This function create a card with SVG, given the necessary parameters.
@@ -141,9 +142,9 @@ function drawCard(card, x, y) {
   cardImage.size(imageWidth, imageHeight);
 
   // Create the text content for the card statistics
-  const hpText = draw.text(card.HPText).move(5, 100).font({ size: 8});
-  const attackText = draw.text(card.attackText).move(5, 115).font({ size: 8});
-  const speedText = draw.text(card.speedText).move(5, 130).font({ size: 8});
+  const hpText = draw.text(card.HPText).move(5, 100).font({ size: 8}).addClass('stat-text');
+  const attackText = draw.text(card.attackText).move(5, 115).font({ size: 8}).addClass('stat-text');
+  const speedText = draw.text(card.speedText).move(5, 130).font({ size: 8}).addClass('stat-text');
 
 
   // Add everything to the cardGroup
@@ -195,8 +196,15 @@ function drawCard(card, x, y) {
 
 
 // Function to graphically update a statistic value
-function updateStatValue(statText, newValue) {
-  statText.text(`${statText.text().split(':')[0]}: ${newValue}`);
+function updateStatValue(card, statIndex) {
+
+  const cardGroup = getCardGroupById(card.id);
+  const stats = cardGroup.find('.stat-text');
+  
+  if (statIndex >= 0 && statIndex < stats.length) {
+    stats[statIndex].text(card.stats[statIndex]);
+  }
+
 }
 
 
@@ -223,7 +231,6 @@ function populatePlayerArea(playerAreaId, cards) {
     let boardAreaId;
     if (playerAreaId === 'player') {
       boardAreaId = 'player-board';
-
     } else {
       boardAreaId = 'other-player-board';
     }
@@ -254,7 +261,32 @@ function getCardById(cardId) {
 
 // Function to get the cardGroup from the provided ID
 function getCardGroupById(cardId) {
-  draw.findOne(`[data-card-id="${cardId}"]`);
+  let cardGroups1 = SVG('#player').find('.card');
+  let cardGroups2 = SVG('#other-player').find('.card');
+  const cardOnBoard1 = SVG('#player-board').find('.card');
+  const cardOnBoard2 = SVG('#other-player-board').find('.card');
+  
+  // Add card on board to player cards
+  cardGroups1.push(cardOnBoard1[0]);
+  cardGroups2.push(cardOnBoard2[0]);
+
+  // Search for the ID in the first player cards
+  for (let i = 0; i < cardGroups1.length; i++) {
+
+    if (cardGroups1[i].data('cardId') === cardId) {
+      return cardGroups1[i];
+    }
+  }
+
+  //Search for the ID in the second player cards
+  for (let i = 0; i < cardGroups2.length; i++) {
+
+    if (cardGroups2[i].data('cardId') === cardId) {
+      return cardGroups2[i];
+    }
+  }
+
+  console.log("Invalid cardID");
 }
 
 
@@ -266,14 +298,14 @@ function placeOnBoard(playerArea, boardAreaId, cardGroup) {
   const existingSvg = boardArea.get(0);
 
   if (existingSvg) {
-    const existingCard = existingSvg.findOne('.card');
+    const existingCardGroup = existingSvg.findOne('.card');
 
     // Check if the board already has a card
-    if (existingCard) {
-      existingCard.remove();
-      playerArea.add(existingCard);
-      resizeCardByFactor(existingCard, 0.5);
-      existingCard.move(existingCard.data('cardX'), existingCard.data('cardY'));
+    if (existingCardGroup) {
+      existingCardGroup.remove();
+      playerArea.add(existingCardGroup);
+      resizeCardByFactor(existingCardGroup, 0.5);
+      existingCardGroup.move(existingCardGroup.data('cardX'), existingCardGroup.data('cardY'));
     }
     existingSvg.add(cardGroup);
 
@@ -301,11 +333,16 @@ function reduceCard(cardGroup) {
   cardGroup.attr('class', 'card');
 }
 
+const fightButton = document.querySelector("#fight-button");
+fightButton.addEventListener('click', () => {
+  console.log("event listened");
+  startRound();
+})
 
 const player1Cards = [
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
   new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
-  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 50', 'Attack: 50', 'Speed: 50']),
   new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
   new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']),
   new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']),
@@ -314,7 +351,7 @@ const player1Cards = [
 ];
 
 const player2Cards = [
-  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: ?', 'Attack: ?', 'Speed: ?']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 50', 'Attack: 50', 'Speed: 50']),
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
   new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50']),
   new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),

@@ -10,17 +10,19 @@
 */
 
 // Function to make two cards fight
-function fight(card1, card2) {
+function fight(cardGroup1, cardGroup2) {
+
+    if (!cardGroup1 || !cardGroup2) return;
+    console.log("cardGroups found");
+
     let fcard;
     let scard;
     let fcardGroup;
     let scardGroup;
-    const cardGroup1 = getCardGroupById(card1.id);
-    const cardGroup2 = getCardGroupById(card2.id);
+    const card1 = getCardById(cardGroup1.data('cardId'));
+    const card2 = getCardById(cardGroup2.data('cardId'))
 
 
-    if (!cardGroup1 || !cardGroup2) return;
-    console.log("cardGroups found");
 
     // Decide which card is faster
     if (card1.speed > card2.speed) {
@@ -38,7 +40,7 @@ function fight(card1, card2) {
 
     // Faster card attacks the slowest
     scard.HP = scard.HP - fcard.attack;
-    updateStatValue(scardGroup.HPText, scard.HP);
+    updateStatValue(scard, 0);
 
     // Check if card has HP left
     if (scard.HP <= 0) {
@@ -47,7 +49,7 @@ function fight(card1, card2) {
     } else {
         // Slower card attacks the fastest
         fcard.HP = fcard.HP - scard.attack;
-        updateStatValue(fcardGroup.HPText, fcard.HP);
+        updateStatValue(fcard, 0);
 
         // Check if card has HP left
         if (fcard.HP <= 0) {
@@ -61,11 +63,15 @@ function startRound() {
     const boardArea1 = SVG('#player-board');
     const boardArea2 = SVG('#other-player-board');
 
-    const card1 = boardArea1.findOne('.card');
-    const card2 = boardArea2.findOne('.card');
+    if (!boardArea1 || !boardArea2) return;
+    console.log("boardAreas found");
+
+    const cardGroup1 = boardArea1.findOne('.card');
+    const cardGroup2 = boardArea2.findOne('.card');
 
     // Check that both cards are on the board
-    if (!card1 || !card2) return;
+    if (!cardGroup1 || !cardGroup2) return;
+    console.log("cardGroups found");
 
-    fight(card1, card2);
+    fight(cardGroup1, cardGroup2);
 }
