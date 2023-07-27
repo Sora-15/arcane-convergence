@@ -335,30 +335,29 @@ function reduceCard(cardGroup) {
 
 const fightButton = document.querySelector("#fight-button");
 fightButton.addEventListener('click', () => {
-  console.log("event listened");
   startRound();
 })
 
 const player1Cards = [
-  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
-  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
-  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 50', 'Attack: 50', 'Speed: 50']),
-  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
-  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']),
-  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']),
-  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']),
-  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50'])
+  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
+  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
+  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
+  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
+  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
+  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
+  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
 ];
 
 const player2Cards = [
-  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 50', 'Attack: 50', 'Speed: 50']),
-  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 80', 'Attack: 50', 'Speed: 90']),
-  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 150', 'Attack: 60', 'Speed: 50']),
-  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 100', 'Attack: 50', 'Speed: 70']),
-  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 50', 'Attack: 60', 'Speed: 60']),
-  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 40', 'Attack: 70', 'Speed: 70']),
-  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 90', 'Attack: 40', 'Speed: 60']),
-  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 150', 'Attack: 60', 'Speed: 50']),
+  new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
+  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
+  new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60']),
+  new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
+  new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
+  new Card('Nemesis', 'illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
+  new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
+  new Card('Corruption', 'illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
   
 ];
 

@@ -38,8 +38,9 @@ function fight(cardGroup1, cardGroup2) {
         scardGroup = cardGroup1;
     }
 
+    const typeDamage = computeTypeDamage(card1.type, card2.type);
     // Faster card attacks the slowest
-    scard.HP = scard.HP - fcard.attack;
+    scard.HP = scard.HP - Math.floor(fcard.attack * typeDamage);
     updateStatValue(scard, 0);
 
     // Check if card has HP left
@@ -48,7 +49,7 @@ function fight(cardGroup1, cardGroup2) {
 
     } else {
         // Slower card attacks the fastest
-        fcard.HP = fcard.HP - scard.attack;
+        fcard.HP = fcard.HP - Math.floor(scard.attack * typeDamage);
         updateStatValue(fcard, 0);
 
         // Check if card has HP left
@@ -58,20 +59,68 @@ function fight(cardGroup1, cardGroup2) {
     }
 }
 
+/**
+ * Function to compute damage increase or reduction
+ * based on the card types
+ * @param {String} type1 The type of the first card
+ * @param {String} type2 The type of the second card
+ * @returns {Number} either 1, 0.5 or 2 
+ */
+function computeTypeDamage(type1, type2) {
+    switch (type1) {
+        case 'Ethereal':
+            if (type2 === 'Corruption') {
+                return 2;
+            } else if (type2 === 'Hero') {
+                 return 0.5;
+            } else {
+                return 1;
+            }
+
+        case 'Corruption':
+            if (type2 === 'Ethereal') {
+                return 2;
+            } else if (type2 === 'Nemesis') {
+                return 0.5;
+           } else {
+               return 1;
+           }
+
+        case 'Hero':
+            if (type2 === 'Nemesis') {
+                return 2;
+            } else if (type2 === 'Ethereal') {
+                return 0.5;
+           } else {
+               return 1;
+           }
+
+        case 'Nemesis':
+            if (type2 === 'Hero') {
+                return 2;
+            } else if (type2 === 'Corruption') {
+                return 0.5;
+           } else {
+               return 1;
+           }
+        default:
+            console.log("Invalid types");
+            return 1;
+    } 
+}
+
 // Function to start a round of cards battle
 function startRound() {
     const boardArea1 = SVG('#player-board');
     const boardArea2 = SVG('#other-player-board');
 
     if (!boardArea1 || !boardArea2) return;
-    console.log("boardAreas found");
 
     const cardGroup1 = boardArea1.findOne('.card');
     const cardGroup2 = boardArea2.findOne('.card');
 
     // Check that both cards are on the board
     if (!cardGroup1 || !cardGroup2) return;
-    console.log("cardGroups found");
 
     fight(cardGroup1, cardGroup2);
 }
