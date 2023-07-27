@@ -13,14 +13,13 @@
 function fight(cardGroup1, cardGroup2) {
 
     if (!cardGroup1 || !cardGroup2) return;
-    console.log("cardGroups found");
 
     let fcard;
     let scard;
     let fcardGroup;
     let scardGroup;
     const card1 = getCardById(cardGroup1.data('cardId'));
-    const card2 = getCardById(cardGroup2.data('cardId'))
+    const card2 = getCardById(cardGroup2.data('cardId'));
 
 
 
@@ -46,6 +45,10 @@ function fight(cardGroup1, cardGroup2) {
     // Check if card has HP left
     if (scard.HP <= 0) {
         scardGroup.remove();
+        
+        if (checkGameOver()) {
+            gameOver();
+        }
 
     } else {
         // Slower card attacks the fastest
@@ -55,6 +58,9 @@ function fight(cardGroup1, cardGroup2) {
         // Check if card has HP left
         if (fcard.HP <= 0) {
             fcardGroup.remove();
+            if (checkGameOver()) {
+                gameOver();
+            }
         }
     }
 }
@@ -68,6 +74,7 @@ function fight(cardGroup1, cardGroup2) {
  */
 function computeTypeDamage(type1, type2) {
     switch (type1) {
+
         case 'Ethereal':
             if (type2 === 'Corruption') {
                 return 2;
@@ -103,10 +110,32 @@ function computeTypeDamage(type1, type2) {
            } else {
                return 1;
            }
+
         default:
             console.log("Invalid types");
             return 1;
     } 
+}
+
+// Function to check if any of the players have no cards left
+function checkGameOver() {
+    console.log("entered check game over");
+    let cardGroups1 = SVG('#player').find('.card');
+    let cardGroups2 = SVG('#other-player').find('.card');
+    const cardOnBoard1 = SVG('#player-board').find('.card');
+    const cardOnBoard2 = SVG('#other-player-board').find('.card');
+        
+    // Add card on board to player cards
+    if (cardOnBoard1[0]) {
+        cardGroups1.push(cardOnBoard1[0]);
+    }
+    if (cardOnBoard2[0]) {
+        cardGroups2.push(cardOnBoard2[0]);
+    }
+    console.log("cardGroups1.length: " + cardGroups1.length);
+    console.log("cardGroups2.length: " + cardGroups2.length);
+
+    return cardGroups1.length === 0 || cardGroups2.length === 0;
 }
 
 // Function to start a round of cards battle

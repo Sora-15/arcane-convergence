@@ -169,17 +169,14 @@ function drawCard(card, x, y) {
 
   }
 
+  // Add the card ID to the cardGroup
   cardGroup.data('cardId', card.id);
-
-  // Add the card group to the SVG document
-  draw.add(cardGroup);
 
   // Add event listeners to increase card size when cursor is over the element
   cardGroup.on('mouseenter', () => enlargeCard(cardGroup));
   cardGroup.on('mouseleave', () => reduceCard(cardGroup));
 
-  //console.log(getCardById(cardGroup.data('cardId')).attackText);
-  // Return the card group of the card
+  // Return the card group
   return cardGroup;
 }
 
@@ -337,6 +334,12 @@ const fightButton = document.querySelector("#fight-button");
 fightButton.addEventListener('click', () => {
   startRound();
 })
+
+function gameOver() {
+  console.log("entered game over");
+  const gameOverText = document.getElementById('gameOverText');
+  gameOverText.style.display = 'block';
+}
 
 const player1Cards = [
   new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
