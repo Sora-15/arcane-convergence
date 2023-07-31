@@ -11,6 +11,8 @@ const express = require('express');
 const router = express.Router();
 module.exports = router;
 
+const { model } = require("./../model");
+
 
 router.get(["/", "/login.html", "/login"], (req, res) => {
 
