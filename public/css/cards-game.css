@@ -1,0 +1,99 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f1f1f1;
+  
+}
+
+.page-title {
+  text-align: center;
+  color: brown;
+  font-size: 48px;
+}
+
+#game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+}
+
+#player, #other-player {
+  width: 900px;
+  height: 150px;
+  background-color: #B8860B;
+  border: 2px solid #333;
+  margin: 10px;
+  padding: 10px;
+}
+
+.board {
+  width: 900px;
+  height: 320px; 
+  
+  border: 0px solid #333;
+  margin-left: 10px;
+  margin-right: 10px;
+  z-index: -999;
+}
+
+#player-board {
+  margin-bottom: 10px;
+  border-top: 0px;
+}
+
+#other-player-board {
+  margin-top: 10px;
+  border-bottom: 0px;
+}
+
+.enlarged {
+  z-index: 999;
+}
+
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../illustrations/cards-background.jpg');
+  background-size: cover;
+  z-index: -9999;;
+}
+
+#fight-button {
+  position: absolute;
+  top: 57%;
+  right: 120px;
+  transform: translateY(-50%);
+  padding: 30px 60px;
+  font-size: 18px;
+  font-family: 'Impact', sans-serif;
+  text-transform: uppercase;
+  background-color: #FFD700;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#fight-button:hover {
+  background-color: #FFA500;
+}
+
+.game-over-text {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  color: red;
+  display: none;
+}

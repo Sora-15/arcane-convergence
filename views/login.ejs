@@ -1,0 +1,41 @@
+<!--
+    Web Atelier 2023
+    Re-take Project
+    Arcane Convergence
+
+    Login View
+
+    Author: Massimo Abderhalden
+
+-->
+<html>
+<head>
+  <title>Login Page</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <div class="background"></div>
+    <%- include("includes/title") %>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Welcome Back!</h2>
+
+      <form>
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+        
+        <button> <a href="cards-game.html">Login</a></button>
+      </form>
+      
+      <p class="signup-link">Don't have an account? <a href="register.html">Sign up</a></p>
+    </div>
+  </div>
+
+  <%- include("includes/footer") %>
+</body>
+</html>

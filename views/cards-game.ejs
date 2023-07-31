@@ -1,0 +1,43 @@
+<!--
+    Web Atelier 2023
+    Re-take Project
+    Arcane Convergence
+
+    Game Play View
+
+    Author: Massimo Abderhalden
+
+-->
+
+<html>
+  <head>
+    <title> Arcane Convergence </title>
+    <link rel="stylesheet" href="css/cards-game.css">
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <%- include("includes/title") %>
+
+    <div id="game">
+
+      <div id="other-player" class="players-area"></div>
+
+      <div id="other-player-board" class="board"></div>
+  
+      <div id="player-board" class="board"></div>
+
+      <div id="player" class="players-area"></div>
+
+      <button data-action="fight" id="fight-button">Fight</button>
+
+      <div id="gameOverText" class="game-over-text">Game Over</div>
+
+    </div>
+
+    <script src="js/svg.min.js"></script>
+    <script src="js/cards-game.js"></script>
+    <script src="js/game-logic.js"></script>
+
+  </body>
+</html>
