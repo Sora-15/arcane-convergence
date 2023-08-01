@@ -72,7 +72,7 @@ body {
     outline: none;
   }
   
-  button {
+  .submit {
     padding: 10px 20px;
     background-color: #008CBA;
     color: #fff;
@@ -82,7 +82,7 @@ body {
     font-size: 16px;
   }
   
-  button:hover {
+  .submit:hover {
     background-color: #0077A3;
   }
   

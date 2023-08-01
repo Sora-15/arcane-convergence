@@ -28,3 +28,16 @@ router.get(["/cards-game.html", "/cards-game"], (req, res) => {
 
     res.render("cards-game", {});
 });
+
+router.post("/registration", (req, res) => {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    const user = { username: username, password: password, rank: 0};
+
+    model.users
+        .insertOne(user).then(() => {
+            res.render("login", {});
+        });
+
+});

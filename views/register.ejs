@@ -22,17 +22,18 @@
     <div class="login-box">
       <h2>Welcome!</h2>
 
-      <form>
+      <form id="registrationForm" method="post" action="/registration">
         <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Enter your username">
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
         
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Choose your password">
+        <input type="password" id="password" name="password" placeholder="Choose your password" required>
 
-        <label for="password">Confirm Password</label>
-        <input type="password" id="confirm-password" placeholder="Confirm your password">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+        <span id='message'></span>
         
-        <button>Register</button>
+        <input type="submit" value="Register" class="submit" />
       </form>
 
       <p class="signup-link">Already have an account? <a href="login.html">Sign in</a></p>
@@ -40,5 +41,8 @@
   </div>
 
   <%- include("includes/footer") %>
+
+  <script src="js/registration.js"></script>
+
 </body>
 </html>
