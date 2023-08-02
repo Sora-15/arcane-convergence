@@ -43,7 +43,7 @@ router.post("/registration", async (req, res) => {
 
             model.users
                 .insertOne(user).then(() => {
-                    res.redirect("login", {});
+                    res.render("login", {errorMessage: ""});
                 });
 
         } else {
