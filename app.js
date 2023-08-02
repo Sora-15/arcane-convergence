@@ -41,6 +41,9 @@ app.use(methodOverride('_method'));
 
 app.set('view engine', 'ejs');
 
+app.set('view cache', false);
+
+
 
 //controllers
 

@@ -71,6 +71,18 @@ body {
     border-radius: 5px;
     outline: none;
   }
+
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  
   
   .submit {
     padding: 10px 20px;

@@ -30,7 +30,11 @@
         <input type="password" id="password" name="password" placeholder="Choose your password" required>
 
         <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+
+        <p id="registrationError" class="error-message<%= errorMessage ? '' : ' hidden' %>">
+          <%= errorMessage || '' %>
+        </p>
         
         <input type="submit" value="Register" class="submit" />
       </form>
@@ -40,8 +44,6 @@
   </div>
 
   <%- include("includes/footer") %>
-
-  <script src="js/registration.js"></script>
 
 </body>
 </html>
