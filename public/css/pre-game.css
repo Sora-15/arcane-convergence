@@ -1,0 +1,62 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    flex-direction: column;
+  }
+
+  .page-title {
+    color: brown;
+    font-size: 72px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  h2 {
+    font-size: 24px;
+    margin-top: 0;
+    color: #333;
+  }
+  
+  
+  .options {
+    padding: 15px 30px;
+    font-size: 30px;
+    width: 280px;
+    margin: 10px 0;
+    background-color: #FFD700;
+    color: #333;
+    font-family: 'Impact', sans-serif;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .options:hover {
+    background-color: #FFA500;
+  }
+  
+  .ranking {
+    border-top: 2px solid #333;
+    padding-top: 20px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  ul li {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+   

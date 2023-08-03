@@ -29,6 +29,11 @@ router.get(["/cards-game.html", "/cards-game"], (req, res) => {
     res.render("cards-game", {});
 });
 
+router.get(["/pre-game.html", "/pre-game"], (req, res) => {
+
+    res.render("pre-game", {});
+})
+
 router.post("/registration", async (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
@@ -36,22 +41,27 @@ router.post("/registration", async (req, res) => {
 
     const existingUser = await model.users.findOne({ username });
 
-    if (!existingUser) {
-        const user = { username: username, password: password, rank: 0};
-
-        if (password === confirmPassword) { 
-
-            model.users
-                .insertOne(user).then(() => {
-                    res.render("login", {errorMessage: ""});
-                });
-
-        } else {
-            res.render("register", { errorMessage: "Passwords do not match"});
-        }
-    } else {
-        res.render("register", { errorMessage: "Username already taken"})
+    if (existingUser) {
+        res.render("register", { errorMessage: "Username already taken"});
+        return;
     }
+
+    if (password != confirmPassword) {
+        res.render("register", { errorMessage: "Passwords do not match"});
+        return;
+    }
+
+    if (password.length < 8) {
+        res.render("register", { errorMessage: "Password must have at least 8 characters"});
+        return;
+    }
+
+    const user = { username: username, password: password, rank: 0};
+
+    model.users
+        .insertOne(user).then(() => {
+            res.render("login", {errorMessage: ""});
+        });
 
 });
 
@@ -61,14 +71,16 @@ router.post("/login", async (req, res) => {
 
     const existingUser = await model.users.findOne({ username });
 
-    if (existingUser) {
-        if (existingUser.password === password) {
-            res.render("cards-game", {existingUser});
-        } else {
-            res.render("login", {errorMessage: "The password is wrong"});
-        }
-    } else {
+    if (!existingUser) {
         res.render("login", {errorMessage: "User doesn't exist"});
+        return;
     }
+
+    if (existingUser.password != password) {
+        res.render("login", {errorMessage: "The password is wrong"});
+        return;
+    }
+
+    res.render("pre-game", {existingUser});
 
 })

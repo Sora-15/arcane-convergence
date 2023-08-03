@@ -342,7 +342,7 @@ function gameOver() {
 }
 
 const player1Cards = [
-  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
+  new Card('Hero', 'illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
   new Card('Corruption', 'illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
   new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
   new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
@@ -354,7 +354,7 @@ const player1Cards = [
 
 const player2Cards = [
   new Card('Nemesis', 'illustrations/doppelganger-placeholder.jpg', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
-  new Card('Hero', 'illustrations/archer-placeholder.jpg', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
+  new Card('Hero', 'illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
   new Card('Ethereal', 'illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60']),
   new Card('Ethereal', 'illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
   new Card('Hero', 'illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
