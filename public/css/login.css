@@ -50,6 +50,12 @@ body {
     color: #333;
     margin-bottom: 20px;
   }
+
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+  }
   
   
   h1 {
@@ -75,12 +81,6 @@ body {
     border: 1px solid #ccc;
     border-radius: 5px;
     outline: none;
-  }
-
-  .error-message {
-    color: red;
-    font-size: 14px;
-    margin-top: 5px;
   }
   
   .hidden {

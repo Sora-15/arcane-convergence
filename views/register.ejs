@@ -33,9 +33,7 @@
         <label for="confirmPassword">Confirm Password</label>
         <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
 
-        <p id="registrationError" class="error-message<%= errorMessage ? '' : ' hidden' %>">
-          <%= errorMessage || '' %>
-        </p>
+        <%- include("includes/error-message") %>
         
         <input type="submit" value="Register" class="submit" />
       </form>

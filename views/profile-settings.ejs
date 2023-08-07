@@ -16,22 +16,26 @@
   <form id="profile-form" method="post" <%- `action="/pre-game?_method=PUT"` %>>
 
     <label for="username">New username:</label>
-    <input type="text" id="username" class="field" placeholder="<%- user.username %>" name="username" required>
+    <input type="text" id="username" class="field" placeholder="<%- user.username %>" name="username">
 
     <label for="profile-picture">Profile Picture:</label>
-    <input type="file" id="profile-picture" class="field" name="profile-picture">
+    <input type="file" id="profile-picture" class="field" name="propic">
 
-    <label for="password">New password:</label>
-    <input type="password" id="password" class="field" name="password" required>
+    <label for="newPassword">New password:</label>
+    <input type="password" id="newPassword" class="field" name="newPassword" required>
 
-    <label for="confirm-password">Confirm Password:</label>
-    <input type="password" id="confirm-password" class="field" name="confirm-password" required>
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" class="field" name="confirmPassword" required>
+
+    <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+
+    <%- include("includes/error-message") %>
 
     <input type="submit" id="submit" class="options" value="Save Changes" />
   </form>
 
   <form method="post" action="/pre-game">
-    <input id="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+    <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
     <input type="submit" id="go-back" class="options" value="Go back" />
   </form>
 
