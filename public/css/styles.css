@@ -9,3 +9,18 @@
     z-index: -9999;;
   }
 
+  .options {
+    padding: 15px 30px;
+    margin: 10px 0;
+    background-color: #FFD700;
+    font-family: 'Impact', sans-serif;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .options:hover {
+    background-color: #FFA500;
+  }
+

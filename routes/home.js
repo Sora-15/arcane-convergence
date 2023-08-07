@@ -30,8 +30,12 @@ router.get(["/cards-game.html", "/cards-game"], (req, res) => {
 });
 
 router.get(["/pre-game.html", "/pre-game"], (req, res) => {
-
+    user.
     res.render("pre-game", {});
+})
+
+router.get("/profile", (req, res) => {
+    res.render("profile-settings", {});
 })
 
 router.post("/registration", async (req, res) => {
@@ -56,7 +60,7 @@ router.post("/registration", async (req, res) => {
         return;
     }
 
-    const user = { username: username, password: password, rank: 0};
+    const user = { username: username, password: password, rank: 0, propic: "illustrations/background-placeholder.jpg"};
 
     model.users
         .insertOne(user).then(() => {
@@ -81,6 +85,6 @@ router.post("/login", async (req, res) => {
         return;
     }
 
-    res.render("pre-game", {existingUser});
+    res.render("pre-game", {user: existingUser});
 
-})
+});

@@ -336,7 +336,6 @@ fightButton.addEventListener('click', () => {
 })
 
 function gameOver() {
-  console.log("entered game over");
   const gameOverText = document.getElementById('gameOverText');
   gameOverText.style.display = 'block';
 }

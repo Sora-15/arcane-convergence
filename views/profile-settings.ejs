@@ -1,0 +1,37 @@
+<html>
+<head>
+  <title>Profile Settings</title>
+  <link rel="stylesheet" href="css/profile-settings.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="background"></div>
+  <h1>Profile Settings</h1>
+
+  <div id="profile-image-container">
+    <img id="profile-image" src="illustrations/background-placeholder.jpg" alt="Profile Picture">
+  </div>
+
+  <form id="profile-form">
+
+    <label for="username">New username:</label>
+    <input type="text" id="username" class="field" name="username" required>
+
+    <label for="profile-picture">Profile Picture:</label>
+    <input type="file" id="profile-picture" class="field" name="profile-picture">
+
+    <label for="password">New password:</label>
+    <input type="password" id="password" class="field" name="password" required>
+
+    <label for="confirm-password">Confirm Password:</label>
+    <input type="password" id="confirm-password" class="field" name="confirm-password" required>
+
+    <input type="submit" id="submit" class="options" value="Save Changes" />
+  </form>
+  <form method="get" action="/pre-game">
+    <input type="submit" id="go-back" class="options" value="Go back" />
+  </form>
+
+</body>
+</html>

@@ -25,24 +25,10 @@ body {
     margin-top: 0;
     color: #333;
   }
-  
-  
+
   .options {
-    padding: 15px 30px;
     font-size: 30px;
     width: 280px;
-    margin: 10px 0;
-    background-color: #FFD700;
-    color: #333;
-    font-family: 'Impact', sans-serif;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .options:hover {
-    background-color: #FFA500;
   }
   
   .ranking {

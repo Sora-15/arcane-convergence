@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  
+  h1 {
+    font-size: 36px;
+    margin: 20;
+    padding: 20px;
+    color: #FFD700;
+    text-align: center;
+  }
+  
+  #profile-image-container {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 50%;
+    margin-bottom: 20px;
+  }
+  
+  #profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  #profile-form {
+    padding: 20px;
+  }
+  
+  label {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .field {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+  }
+  
+  .options {
+    font-size: 20px;
+    width: 187px;
+  }
