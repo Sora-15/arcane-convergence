@@ -30,13 +30,15 @@ router.get(["/cards-game.html", "/cards-game"], (req, res) => {
 });
 
 router.get(["/pre-game.html", "/pre-game"], (req, res) => {
-    user.
+
     res.render("pre-game", {});
 })
 
-router.get("/profile", (req, res) => {
-    res.render("profile-settings", {});
-})
+router.post("/profile", (req, res) => {
+
+    const user = JSON.parse(req.body.user);
+    res.render("profile-settings", {user: user});
+});
 
 router.post("/registration", async (req, res) => {
     const username = req.body.username;
@@ -88,3 +90,13 @@ router.post("/login", async (req, res) => {
     res.render("pre-game", {user: existingUser});
 
 });
+
+router.post("/pre-game", (req, res) => {
+
+    const user = JSON.parse(req.body.user);
+    res.render("pre-game", {user: user});
+});
+
+router.put("/pre-game", (req, res) => {
+    
+})

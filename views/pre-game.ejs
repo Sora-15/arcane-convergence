@@ -24,7 +24,8 @@
       <input class="options" id="start-game" type="submit" value="Start Game" />
     </form>
 
-    <form action="/profile" method="get">
+    <form action="/profile" method="post">
+      <input id="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
       <input class="options" id="profile-settings" type="submit" value="Profile Settings" />
     </form>
 
@@ -36,11 +37,9 @@
         <li>User 2 - Score: 90</li>
         <li>User 3 - Score: 80</li>
       </ul>
+      <p id="user-data" > <%- user.username %>  </p>
 
     </div>
-</body>
 
-  <p id="username" hidden> <%= user.username %>  </p>
-  <p id="propic" hidden> <%= user.propic %>  </p>
-  <p id="rank" hidden> <%= user.rank %>  </p>
+</body>
 </html>
