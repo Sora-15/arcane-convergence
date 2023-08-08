@@ -86,3 +86,31 @@ body {
   color: red;
   display: none;
 }
+
+.profile-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: absolute;
+  top: 90%;
+  left: 20px;
+  transform: translateY(-50%);
+}
+
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.profile-info {
+  font-size: 27px;
+  margin-left: 5px;
+  color: #333;
+}
+
+#winnerForm {
+  display: none;
+}

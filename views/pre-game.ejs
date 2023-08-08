@@ -20,12 +20,13 @@
     <div class="background"></div>
     <h1 class="page-title">Arcane Convergence</h1>
 
-    <form action="/cards-game" method="get">
+    <form action="/cards-game" method="post">
+      <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
       <input class="options" id="start-game" type="submit" value="Start Game" />
     </form>
 
     <form action="/profile" method="post">
-      <input id="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+      <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
       <input class="options" id="profile-settings" type="submit" value="Profile Settings" />
     </form>
 
@@ -37,7 +38,6 @@
         <li>User 2 - Score: 90</li>
         <li>User 3 - Score: 80</li>
       </ul>
-      <p id="user-data" > <%- user.username %>  </p>
 
     </div>
 

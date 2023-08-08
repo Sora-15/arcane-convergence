@@ -18,9 +18,20 @@
 
   <body>
     <div class="background"></div>
-    <div class="page-title" id="gameplay-title">Arcane Convergence</div>
+    
 
     <div id="game">
+
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <img alt="Profile Picture" class="profile-picture" src=<%- user.propic %>>
+
+        <div class="profile-info">
+          <p class="username"><%- user.username %></p>
+          <p class="rank"> Rank: <%- user.rank %></p>
+        </div>
+
+      </div>
 
       <div id="other-player" class="players-area"></div>
 
@@ -33,6 +44,13 @@
       <button data-action="fight" id="fight-button">Fight</button>
 
       <div id="gameOverText" class="game-over-text">Game Over</div>
+
+      <form id="winnerForm" method="post" action="/game-over">
+        <input type="hidden" id="winner" name="winner" value="" />
+        <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+        <input type="submit" id="winSubmit">
+      </form>
+
 
     </div>
 

@@ -113,7 +113,7 @@ function computeTypeDamage(type1, type2) {
 
         default:
             console.log("Invalid types");
-            return 1;
+            return -1;
     } 
 }
 
@@ -132,8 +132,21 @@ function checkGameOver() {
         cardGroups2.push(cardOnBoard2[0]);
     }
 
-    return cardGroups1.length === 0 || cardGroups2.length === 0;
+
+    if (cardGroups1.length === 0) {
+        document.getElementById("winner").value = "player2";
+        document.getElementById("winnerForm").submit();
+        return true;
+
+    } else if (cardGroups2.length === 0) {
+        document.getElementById("winner").value = "player1";
+        document.getElementById("winnerForm").submit();
+        return true;
+    }
+
+    return false;
 }
+
 
 // Function to start a round of cards battle
 function startRound() {

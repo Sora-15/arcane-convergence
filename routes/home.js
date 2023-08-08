@@ -24,11 +24,6 @@ router.get(["/register.html", "/register"], (req, res) => {
     res.render("register", {errorMessage: ""});
 });
 
-router.get(["/cards-game.html", "/cards-game"], (req, res) => {
-
-    res.render("cards-game", {});
-});
-
 router.get(["/pre-game.html", "/pre-game"], (req, res) => {
 
     res.render("pre-game", {});
@@ -38,6 +33,12 @@ router.post("/profile", (req, res) => {
 
     const user = JSON.parse(req.body.user);
     res.render("profile-settings", {user: user, errorMessage: ""});
+});
+
+router.post(["/cards-game.html", "/cards-game"], (req, res) => {
+
+    const user = JSON.parse(req.body.user);
+    res.render("cards-game", {user: user});
 });
 
 router.post("/registration", async (req, res) => {
@@ -54,6 +55,11 @@ router.post("/registration", async (req, res) => {
 
     if (password != confirmPassword) {
         res.render("register", { errorMessage: "Passwords do not match"});
+        return;
+    }
+
+    if (username.length > 6) {
+        res.render("register", { errorMessage: "Username max length is 6 characters"});
         return;
     }
 
@@ -143,4 +149,37 @@ router.put("/pre-game", async (req, res) => {
         { $set: {username: newUsername, password: newPassword, propic: newPropic}})
         .then(res.render("pre-game", {user: updatedUser}));
 
+});
+
+
+router.post("/game-over", (req, res) => {
+    const winner = req.body.winner;
+    const user = JSON.parse(req.body.user);
+    let rankingChange;
+    let newRank;
+
+    if (winner === "player1") {
+        rankingChange = 10;
+
+    } else if (winner == "player2") {
+        rankingChange = -10;
+    } else {
+        res.status(500).json("winner undefined");
+    }
+
+    newRank = user.rank + rankingChange;
+
+    if (newRank < 0) {
+        newRank = 0;
+    }
+    console.log("newRank: " + newRank);
+
+    const username = user.username;
+    const password = user.password;
+    const propic = user.propic;
+    const updatedUser = {username: username, password: password, rank: newRank, propic: propic};
+
+    model.users.updateOne({username: username}, 
+        { $set: {rank: newRank}})
+        .then(res.render("cards-game", {user: updatedUser}));
 });
