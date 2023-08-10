@@ -34,9 +34,11 @@
       <h2>Ranking List</h2>
       
       <ul>
-        <li>User 1 - Score: 100</li>
-        <li>User 2 - Score: 90</li>
-        <li>User 3 - Score: 80</li>
+        <% rankList.forEach(user => { %>
+          <li>
+            <%= user.username %> - Rank: <%= user.rank %> </p>
+          </li>
+        <% }) %>
       </ul>
 
     </div>

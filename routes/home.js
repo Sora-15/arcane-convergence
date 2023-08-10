@@ -93,14 +93,19 @@ router.post("/login", async (req, res) => {
         return;
     }
 
-    res.render("pre-game", {user: existingUser});
+    const rankList = await model.users.find({}).sort({rank: -1}).limit(5).toArray();
+
+    res.render("pre-game", {user: existingUser, rankList: rankList});
 
 });
 
 router.post("/pre-game", (req, res) => {
 
     const user = JSON.parse(req.body.user);
-    res.render("pre-game", {user: user});
+    model.users.find({}).sort({rank: -1}).limit(5).toArray().then(rankList => {
+        res.render("pre-game", {user: user, rankList: rankList});
+    })
+
 });
 
 router.put("/pre-game", async (req, res) => {
@@ -141,13 +146,16 @@ router.put("/pre-game", async (req, res) => {
     } else {
         newPropic = "illustrations/" + propic;
     }
+
     const updatedUser = {username: newUsername, password: newPassword, rank: rank, propic: newPropic};
+
+    const rankList = await model.users.find({}).sort({rank: -1}).limit(5).toArray();
 
 
 
     model.users.updateOne({username: user.username}, 
         { $set: {username: newUsername, password: newPassword, propic: newPropic}})
-        .then(res.render("pre-game", {user: updatedUser}));
+        .then(res.render("pre-game", {user: updatedUser, rankList: rankList}));
 
 });
 
@@ -172,7 +180,6 @@ router.post("/game-over", (req, res) => {
     if (newRank < 0) {
         newRank = 0;
     }
-    console.log("newRank: " + newRank);
 
     const username = user.username;
     const password = user.password;
