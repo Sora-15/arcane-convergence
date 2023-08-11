@@ -49,6 +49,7 @@ app.set('view cache', false);
 
 const routers = require('./routes');
 app.use(routers.home);
+app.use(routers.game);
 
 //default fallback handlers
 // catch 404 and forward to error handler

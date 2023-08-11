@@ -16,16 +16,16 @@
   <form id="profile-form" method="post" <%- `action="/pre-game?_method=PUT"` %>>
 
     <label for="username">New username:</label>
-    <input type="text" id="username" class="field" placeholder="<%- user.username %>" name="username">
+    <input type="text" id="username" class="field" placeholder="<%- user.username %>" name="username" />
 
     <label for="profile-picture">Profile Picture:</label>
-    <input type="file" id="profile-picture" class="field" name="propic">
+    <input type="file" id="profile-picture" class="field" name="propic" />
 
     <label for="newPassword">New password:</label>
-    <input type="password" id="newPassword" class="field" name="newPassword" required>
+    <input type="password" id="newPassword" class="field" name="newPassword" />
 
     <label for="confirmPassword">Confirm Password:</label>
-    <input type="password" id="confirmPassword" class="field" name="confirmPassword" required>
+    <input type="password" id="confirmPassword" class="field" name="confirmPassword" />
 
     <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
 
