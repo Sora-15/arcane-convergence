@@ -13,7 +13,7 @@
     <img id="profile-image" src=<%- user.propic %> alt="Profile Picture">
   </div>
 
-  <form id="profile-form" method="post" <%- `action="/pre-game?_method=PUT"` %>>
+  <form id="profile-form" method="post" <%- `action="/pre_game?_method=PUT"` %>>
 
     <label for="username">New username:</label>
     <input type="text" id="username" class="field" placeholder="<%- user.username %>" name="username" />
@@ -29,12 +29,12 @@
 
     <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
 
-    <%- include("includes/error-message") %>
+    <%- include("includes/error_message") %>
 
     <input type="submit" id="submit" class="options" value="Save Changes" />
   </form>
 
-  <form method="post" action="/pre-game">
+  <form method="post" action="/pre_game">
     <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
     <input type="submit" id="go-back" class="options" value="Go back" />
   </form>

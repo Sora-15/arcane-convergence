@@ -24,7 +24,7 @@ router.get(["/register.html", "/register"], (req, res) => {
     res.render("register", {errorMessage: ""});
 });
 
-router.get(["/pre-game.html", "/pre-game"], (req, res) => {
+router.get(["/pre-game.html", "/pre_game"], (req, res) => {
 
     res.render("pre-game", {});
 })
@@ -32,11 +32,11 @@ router.get(["/pre-game.html", "/pre-game"], (req, res) => {
 router.post("/profile", (req, res) => {
 
     const user = JSON.parse(req.body.user);
-    res.render("profile-settings", {user: user, errorMessage: ""});
+    res.render("profile_settings", {user: user, errorMessage: ""});
 });
 
-router.post(["/cards-game.html", "/cards-game"], (req, res) => {
+router.post(["/cards_game.html", "/cards_game"], (req, res) => {
 
     const user = JSON.parse(req.body.user);
-    res.render("cards-game", {user: user});
+    res.render("cards_game", {user: user});
 });

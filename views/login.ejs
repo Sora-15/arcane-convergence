@@ -30,9 +30,7 @@
         <label for="password">Password</label>
         <input type="password" id="password" name="password" placeholder="Enter your password" required>
 
-        <p id="loginError" class="error-message<%= errorMessage ? '' : ' hidden' %>">
-          <%= errorMessage || '' %>
-        </p>
+        <%- include("includes/error_message") %>
         
         <input type="submit" value="Login" class="submit" />
       </form>

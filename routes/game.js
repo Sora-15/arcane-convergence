@@ -77,7 +77,7 @@ router.post("/login", async (req, res) => {
 
     res.format({
         'text/html': async () => {
-            res.render("pre-game", {user: existingUser, rankList: rankList});
+            res.render("pre_game", {user: existingUser, rankList: rankList});
         },
         'application/json': async () => {
             res.status(200).json(existingUser);
@@ -86,16 +86,16 @@ router.post("/login", async (req, res) => {
 
 });
 
-router.post("/pre-game", (req, res) => {
+router.post("/pre_game", (req, res) => {
 
     const user = JSON.parse(req.body.user);
     model.users.find({}).sort({rank: -1}).limit(5).toArray().then(rankList => {
-        res.render("pre-game", {user: user, rankList: rankList});
+        res.render("pre_game", {user: user, rankList: rankList});
     })
 
 });
 
-router.put("/pre-game", async (req, res) => {
+router.put("/pre_game", async (req, res) => {
 
     let newUsername = req.body.username;
     let newPassword = req.body.newPassword;
@@ -109,18 +109,18 @@ router.put("/pre-game", async (req, res) => {
         const existingUser = await model.users.findOne({username: newUsername});
 
         if (existingUser) {
-            res.render("profile-settings", { user: user, errorMessage: "Username already taken"});
+            res.render("profile_settings", { user: user, errorMessage: "Username already taken"});
             return;
         }
 
         if (newUsername.length > 6) {
-            res.render("profile-settings", { user: user, errorMessage: "Username max length is 6 characters"});
+            res.render("profile_settings", { user: user, errorMessage: "Username max length is 6 characters"});
             return;
         }
     }
 
     if (newPassword != confirmPassword) {
-        res.render("profile-settings", { user: user, errorMessage: "Passwords do not match"});
+        res.render("profile_settings", { user: user, errorMessage: "Passwords do not match"});
         return;
     }
 
@@ -129,7 +129,7 @@ router.put("/pre-game", async (req, res) => {
     } else {
 
         if (newPassword.length < 8) {
-            res.render("profile-settings", { user: user, errorMessage: "Password must have at least 8 characters"});
+            res.render("profile_settings", { user: user, errorMessage: "Password must have at least 8 characters"});
             return;
         }
     }
@@ -145,28 +145,23 @@ router.put("/pre-game", async (req, res) => {
 
     const updatedUser = {username: newUsername, password: newPassword, rank: rank, propic: newPropic};
 
-    const rankList = await model.users.find({}).sort({rank: -1}).limit(5).toArray();
-
-
-
     model.users.updateOne({username: user.username}, 
         { $set: {username: newUsername, password: newPassword, propic: newPropic}})
-        .then(
+        .then(async () => {
+            const rankList = await model.users.find({}).sort({rank: -1}).limit(5).toArray();
             res.format({
                 'text/html': async () => {
-                    res.render("pre-game", {user: updatedUser, rankList: rankList});
+                    res.render("pre_game", {user: updatedUser, rankList: rankList});
                 },
                 'application/json': () => {
                     res.status(200).json(updatedUser);
                 }
-            })
-            
-            );
-
+            });
+        });
 });
 
 
-router.post("/game-over", (req, res) => {
+router.post("/game_over", (req, res) => {
     const winner = req.body.winner;
     const user = JSON.parse(req.body.user);
     let rankingChange;
@@ -194,5 +189,11 @@ router.post("/game-over", (req, res) => {
 
     model.users.updateOne({username: username}, 
         { $set: {rank: newRank}})
-        .then(res.render("cards-game", {user: updatedUser}));
+        .then(res.render("cards_game", {user: updatedUser}));
+});
+
+router.get("/ranking_list", (req, res) => {
+    model.users.find({}).sort({rank: -1}).limit(5).toArray().then(rankList => {
+        res.status(200).json(rankList);
+    });
 });
