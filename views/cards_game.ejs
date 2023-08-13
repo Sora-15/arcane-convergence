@@ -12,8 +12,8 @@
 <html>
   <head>
     <title> Arcane Convergence </title>
-    <link rel="stylesheet" href="css/cards-game.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="/css/cards-game.css">
+    <link rel="stylesheet" href="/css/styles.css">
   </head>
 
   <body>
@@ -45,7 +45,7 @@
 
       <div id="gameOverText" class="game-over-text">Game Over</div>
 
-      <form id="winnerForm" method="post" action="/game_over">
+      <form id="winnerForm" method="post" action="/game/game_over">
         <input type="hidden" id="winner" name="winner" value="" />
         <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
         <input type="submit" id="winSubmit">
@@ -54,9 +54,9 @@
 
     </div>
 
-    <script src="js/svg.min.js"></script>
-    <script src="js/cards-game.js"></script>
-    <script src="js/game-logic.js"></script>
+    <script src="/js/svg.min.js"></script>
+    <script src="/js/cards-game.js"></script>
+    <script src="/js/game-logic.js"></script>
 
   </body>
 </html>
