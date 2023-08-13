@@ -9,6 +9,11 @@
  *
  */
 
+//Render error messages during login or registration
+function render_error(errorMessage) {
+    document.getElementsByClassName("errorMessage")[0].innerHTML = errorMessage;
+}
+
 function render_login() {
     document.querySelector("html").innerHTML = ejs.views_login({
         errorMessage: ""
@@ -21,9 +26,9 @@ function render_registration() {
     });
 }
 
-async function render_pre_game(user) {
+async function render_options(user) {
     const rankList = await api.get_ranking_list();
-    document.querySelector("html").innerHTML = ejs.views_pre_game({
+    document.querySelector("html").innerHTML = ejs.views_options({
         user: user,
         rankList: rankList
     });
@@ -42,11 +47,57 @@ function render_cards_game(user) {
     });
 }
 
-//TODO
-async function a_listener(e) {}
 
-//TODO
-async function form_listener(e) {}
+async function a_listener(e) {
+    e.preventDefault();
+    const url = new URL(e.currentTarget.href);
+
+    //call the client-side router based on the link target href
+    if (url.pathname === "/register.html") {
+        render_registration();
+    } else if (url.pathname === "/login.html") {
+        render_login();
+    }
+    init();
+}
+
+
+async function form_listener(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const submit_id = e.submitter.id;
+    console.log("submit_id: " + submit_id);
+
+    //perform actions based on the form submitted
+    if (submit_id === 'login') {
+        const password = data.get('password');
+        const user = await api.authenticate_user(data);
+
+        if (!user) {
+            render_error("User doesn't exist");
+            ini
+        } else if (user.password != password) {
+            render_error("Wrong password");
+        } else {
+            render_options(user);
+        }
+        
+    } else if (submit_id === 'register') {
+        const username = data.get('username');
+        const password = data.get('password');
+        const confirmPassword = data.get('confirmPassword');
+        const json = await api.create_user(data);
+
+        if (typeof json === String) {
+            render_error(json);
+        
+        } else {
+            render_login();
+        }
+    }
+    init();
+
+}
 
 
 function init() {
@@ -64,3 +115,5 @@ function init() {
     });
 
 }
+
+init();

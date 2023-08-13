@@ -139,9 +139,3 @@ router.post("/game_over", (req, res) => {
         { $set: {rank: newRank}})
         .then(res.render("cards_game", {user: updatedUser}));
 });
-
-router.get("/ranking_list", (req, res) => {
-    model.users.find({}).sort({rank: -1}).limit(5).toArray().then(rankList => {
-        res.status(200).json(rankList);
-    });
-});

@@ -28,30 +28,28 @@ router.post("/registration", async (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
     const confirmPassword = req.body.confirmPassword;
-
     const existingUser = await model.users.findOne({ username });
+    const user = { username: username, password: password, rank: 0, propic: "/illustrations/background-placeholder.jpg"};
 
     if (existingUser) {
-        res.render("register", { errorMessage: "Username already taken"});
+        res.status(200).json("Username already taken");
         return;
     }
 
     if (password != confirmPassword) {
-        res.render("register", { errorMessage: "Passwords do not match"});
-        return;
-    }
-
-    if (username.length > 6) {
-        res.render("register", { errorMessage: "Username max length is 6 characters"});
+        res.status(200).json("Passwords don't match");
         return;
     }
 
     if (password.length < 8) {
-        res.render("register", { errorMessage: "Password must have at least 8 characters"});
+        res.status(200).json("Password should have\nat least 8 characters");
         return;
     }
 
-    const user = { username: username, password: password, rank: 0, propic: "/illustrations/background-placeholder.jpg"};
+    if (username.length > 6) {
+        res.status(200).json("Username can't be longer\nthan 6 characters");
+        return;
+    }
 
     model.users
         .insertOne(user).then(() => {
@@ -61,7 +59,7 @@ router.post("/registration", async (req, res) => {
                     res.redirect("/login");
                 },
                 'application/json': async () => {
-                    res.status(201).json(user);
+                    res.status(201).json(existingUser);
                 }
             });
         });
@@ -70,20 +68,7 @@ router.post("/registration", async (req, res) => {
 
 router.post("/game/options", async (req, res) => {
     const username = req.body.username;
-    const password = req.body.password;
-
     const existingUser = await model.users.findOne({username});
-
-    if (!existingUser) {
-        res.render("login", {errorMessage: "User doesn't exist"});
-        return;
-    }
-
-    if (existingUser.password != password) {
-        res.render("login", {errorMessage: "The password is wrong"});
-        return;
-    }
-
     const rankList = await model.users.find({}).sort({rank: -1}).limit(5).toArray();
 
     res.format({
@@ -94,5 +79,11 @@ router.post("/game/options", async (req, res) => {
             res.status(200).json(existingUser);
         }
     });
+});
 
+
+router.get("/ranking_list", (req, res) => {
+    model.users.find({}).sort({rank: -1}).limit(5).toArray().then(rankList => {
+        res.status(200).json(rankList);
+    });
 });

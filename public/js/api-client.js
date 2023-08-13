@@ -61,14 +61,22 @@ api = function() {
     }
 
     function get_ranking_list() {
-        return _fetchJSON("GET", "/ranking-list/");
+        return _fetchJSON("GET", "/ranking_list/");
+    }
+
+    function authenticate_user(form_data) {
+        return _fetchFORM("POST", "/game/options/", form_data);
+    }
+    
+    function create_user(form_data) {
+        return _fetchFORM("POST", "/registration/", form_data);
     }
 
 
-    
-
     return {
-        get_ranking_list
+        get_ranking_list,
+        authenticate_user,
+        create_user
     }
 
 }();
