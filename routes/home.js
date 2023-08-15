@@ -42,12 +42,12 @@ router.post("/registration", async (req, res) => {
     }
 
     if (password.length < 8) {
-        res.status(200).json("Password should have\nat least 8 characters");
+        res.status(200).json("Password min. length: 8 characters");
         return;
     }
 
     if (username.length > 6) {
-        res.status(200).json("Username can't be longer\nthan 6 characters");
+        res.status(200).json("Username max. length: 6 characters");
         return;
     }
 

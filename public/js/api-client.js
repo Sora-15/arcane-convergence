@@ -72,11 +72,25 @@ api = function() {
         return _fetchFORM("POST", "/registration/", form_data);
     }
 
+    function update_user(form_data) {
+        // Take the name of the image from the file
+        const propic_name = form_data.get('propic').name;
+        // Replace the file with his name in the form
+        form_data.set('propic', propic_name);
+
+        return _fetchFORM("PUT", "game/options/", form_data);
+    }
+
+    function update_rank(form_data) {
+        return _fetchFORM("POST", "game/over", form_data);
+    }
 
     return {
         get_ranking_list,
         authenticate_user,
-        create_user
+        create_user,
+        update_user,
+        update_rank
     }
 
 }();

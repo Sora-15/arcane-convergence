@@ -32,6 +32,7 @@ async function render_options(user) {
         user: user,
         rankList: rankList
     });
+    init();
 }
 
 function render_profile_settings(user) {
@@ -42,9 +43,25 @@ function render_profile_settings(user) {
 }
 
 function render_cards_game(user) {
+
     document.querySelector("html").innerHTML = ejs.views_cards_game({
         user: user
     });
+
+    let script1 = document.createElement("script");
+    script1.src = "/js/svg.min.js";
+    document.body.appendChild(script1);
+      
+    // Ensure that SVG library is loaded first
+    setTimeout(function() {
+        let script2 = document.createElement("script");
+        script2.src = "/js/cards_game.js";
+        document.body.appendChild(script2);
+
+        let script3 = document.createElement('script');
+        script3.src = "/js/game_logic.js";
+        document.body.appendChild(script3); }, 40);
+    init();
 }
 
 
@@ -75,7 +92,6 @@ async function form_listener(e) {
 
         if (!user) {
             render_error("User doesn't exist");
-            ini
         } else if (user.password != password) {
             render_error("Wrong password");
         } else {
@@ -83,17 +99,42 @@ async function form_listener(e) {
         }
         
     } else if (submit_id === 'register') {
-        const username = data.get('username');
-        const password = data.get('password');
-        const confirmPassword = data.get('confirmPassword');
         const json = await api.create_user(data);
 
-        if (typeof json === String) {
+        // Form constraints violated
+        if (typeof json === 'string') {
             render_error(json);
-        
+
+        // Form constraints respected 
         } else {
             render_login();
         }
+    } else if (submit_id === 'profile-settings') {
+        const user = JSON.parse(data.get('user'));
+        render_profile_settings(user);
+
+    } else if (submit_id === "go-back") {
+        const user = JSON.parse(data.get('user'));
+        render_options(user);
+
+    } else if (submit_id === 'save-changes') {
+        const json = await api.update_user(data);
+
+        // Form constraints violated
+        if (typeof json === 'string') {
+            render_error(json);
+
+        // Form constraints respected    
+        } else {
+            render_options(json);
+        }
+    } else if (submit_id === 'start-game') {
+        const user = JSON.parse(data.get('user'));
+        render_cards_game(user);
+
+    } else if (submit_id === 'win-submit') {
+        const updatedUser = await api.update_rank(data);
+        render_cards_game(updatedUser);
     }
     init();
 

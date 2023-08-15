@@ -22,7 +22,14 @@ router.get("/options", (req, res) => {
 router.post("/profile", (req, res) => {
 
     const user = JSON.parse(req.body.user);
-    res.render("profile_settings", {user: user, errorMessage: ""});
+    res.format({
+        'text/html': () => {
+            res.render("profile_settings", {user: user, errorMessage: ""});
+        },
+        'application/json': () => {
+            res.status(200).json(user);
+        }
+    })
 });
 
 
@@ -44,7 +51,6 @@ router.post("/back_to_options", (req, res) => {
 
 
 router.put("/options", async (req, res) => {
-
     let newUsername = req.body.username;
     let newPassword = req.body.newPassword;
     const confirmPassword = req.body.confirmPassword;
@@ -57,18 +63,19 @@ router.put("/options", async (req, res) => {
         const existingUser = await model.users.findOne({username: newUsername});
 
         if (existingUser) {
-            res.render("profile_settings", { user: user, errorMessage: "Username already taken"});
+            res.status(200).json("Username already taken");
             return;
         }
 
         if (newUsername.length > 6) {
-            res.render("profile_settings", { user: user, errorMessage: "Username max length is 6 characters"});
+            res.status(200).json("Username max. length: 6 characters");
             return;
         }
     }
 
+
     if (newPassword != confirmPassword) {
-        res.render("profile_settings", { user: user, errorMessage: "Passwords do not match"});
+        res.status(200).json("Passwords do not match");
         return;
     }
 
@@ -77,7 +84,7 @@ router.put("/options", async (req, res) => {
     } else {
 
         if (newPassword.length < 8) {
-            res.render("profile_settings", { user: user, errorMessage: "Password must have at least 8 characters"});
+            res.status(200).json("Password min. length: 8 characters");
             return;
         }
     }
@@ -109,7 +116,7 @@ router.put("/options", async (req, res) => {
 });
 
 
-router.post("/game_over", (req, res) => {
+router.post("/over", (req, res) => {
     const winner = req.body.winner;
     const user = JSON.parse(req.body.user);
     let rankingChange;
@@ -137,5 +144,14 @@ router.post("/game_over", (req, res) => {
 
     model.users.updateOne({username: username}, 
         { $set: {rank: newRank}})
-        .then(res.render("cards_game", {user: updatedUser}));
+        .then(() => {
+            res.format({
+                'text/html': () => {
+                    res.render("cards_game", {user: updatedUser});
+                },
+                'application/json': () => {
+                    res.send(200).json(updatedUser);
+                }    
+            });
+    });
 });

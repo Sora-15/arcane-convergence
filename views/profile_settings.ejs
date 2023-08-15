@@ -1,3 +1,13 @@
+<!--
+    Web Atelier 2023
+    Re-take Project
+    Arcane Convergence
+
+    Profile Settings View
+
+    Author: Massimo Abderhalden
+
+-->
 <html>
 <head>
   <title>Profile Settings</title>
@@ -31,13 +41,15 @@
 
     <%- include("includes/error_message") %>
 
-    <input type="submit" id="submit" class="options" value="Save Changes" />
+    <input type="submit" id="save-changes" class="options" value="Save Changes" />
   </form>
 
   <form method="post" action="/game/back_to_options">
     <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
     <input type="submit" id="go-back" class="options" value="Go back" />
   </form>
+
+  <%- include ("includes/scripts") %>
 
 </body>
 </html>

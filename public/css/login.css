@@ -51,7 +51,7 @@ body {
     margin-bottom: 20px;
   }
 
-  .error-message {
+  .errorMessage {
     color: red;
     font-size: 14px;
     margin-top: 5px;
