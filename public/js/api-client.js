@@ -82,7 +82,7 @@ api = function() {
     }
 
     function update_rank(form_data) {
-        return _fetchFORM("POST", "game/over", form_data);
+        return _fetchFORM("POST", "game/over/", form_data);
     }
 
     return {

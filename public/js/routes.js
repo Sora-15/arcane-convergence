@@ -42,26 +42,33 @@ function render_profile_settings(user) {
     });
 }
 
-function render_cards_game(user) {
-
+function render_cards_game(user) {    
     document.querySelector("html").innerHTML = ejs.views_cards_game({
         user: user
     });
+    init();
+}
 
+function set_cards_game_scripts() {
     let script1 = document.createElement("script");
     script1.src = "/js/svg.min.js";
+    script1.id = "script1";
     document.body.appendChild(script1);
+    console.log("added script 1");
       
     // Ensure that SVG library is loaded first
     setTimeout(function() {
         let script2 = document.createElement("script");
         script2.src = "/js/cards_game.js";
+        script2.id = "script2";
         document.body.appendChild(script2);
+        console.log("added script 2");
 
         let script3 = document.createElement('script');
         script3.src = "/js/game_logic.js";
-        document.body.appendChild(script3); }, 40);
-    init();
+        script3.id = "script3";
+        document.body.appendChild(script3);
+        console.log("added script 3"); }, 100);
 }
 
 
@@ -84,6 +91,7 @@ async function form_listener(e) {
     const data = new FormData(e.currentTarget);
     const submit_id = e.submitter.id;
     console.log("submit_id: " + submit_id);
+    
 
     //perform actions based on the form submitted
     if (submit_id === 'login') {
@@ -131,6 +139,7 @@ async function form_listener(e) {
     } else if (submit_id === 'start-game') {
         const user = JSON.parse(data.get('user'));
         render_cards_game(user);
+        set_cards_game_scripts();
 
     } else if (submit_id === 'win-submit') {
         const updatedUser = await api.update_rank(data);

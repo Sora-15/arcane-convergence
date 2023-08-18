@@ -150,7 +150,7 @@ router.post("/over", (req, res) => {
                     res.render("cards_game", {user: updatedUser});
                 },
                 'application/json': () => {
-                    res.send(200).json(updatedUser);
+                    res.status(200).json(updatedUser);
                 }    
             });
     });

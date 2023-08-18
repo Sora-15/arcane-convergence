@@ -135,15 +135,18 @@ function checkGameOver() {
 
     if (cardGroups1.length === 0) {
         document.getElementById("winner").value = "player2";
-        document.getElementById("winnerForm").submit();
+        const form = document.getElementById("winnerForm");
+        const submitButton = document.getElementById('win-submit');
+        form.requestSubmit(submitButton);
         return true;
 
     } else if (cardGroups2.length === 0) {
         document.getElementById("winner").value = "player1";
-        document.getElementById("winnerForm").submit();
+        const form = document.getElementById("winnerForm");
+        const submitButton = document.getElementById('win-submit');
+        form.requestSubmit(submitButton);
         return true;
     }
-
     return false;
 }
 
