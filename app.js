@@ -97,3 +97,6 @@ server.on('listening', function() {
 });
 
 server.listen(app.get('port'));
+
+let ws = require("./ws")
+ws.init(server);

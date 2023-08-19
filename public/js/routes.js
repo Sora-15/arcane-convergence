@@ -43,18 +43,45 @@ function render_profile_settings(user) {
 }
 
 function render_cards_game(user) {    
-    document.querySelector("html").innerHTML = ejs.views_cards_game({
-        user: user
+    
+    socket.emit('try.match');
+
+    socket.on('wait.opponent', data => {
+        console.log("waiting opponent");
+        document.querySelector("#option-buttons").innerHTML = ejs.views_waiting_room({
+            msg: "Waiting opponent..."
+        })
     });
-    init();
+
+    socket.on('join.game', data => {
+        console.log("joining game");
+        socket.emit('start.game');
+    });
+
+    socket.on('watch.game', data => {
+        console.log("watching game");
+        document.querySelector("html").innerHTML = ejs.views_cards_game({
+            user: user
+        });
+    });
+
+    socket.on('play.game', data => {
+        document.querySelector("html").innerHTML = ejs.views_cards_game({
+            user: user
+        });
+        set_cards_game_scripts();
+    });
+
 }
+
+
+
 
 function set_cards_game_scripts() {
     let script1 = document.createElement("script");
     script1.src = "/js/svg.min.js";
     script1.id = "script1";
     document.body.appendChild(script1);
-    console.log("added script 1");
       
     // Ensure that SVG library is loaded first
     setTimeout(function() {
@@ -62,13 +89,11 @@ function set_cards_game_scripts() {
         script2.src = "/js/cards_game.js";
         script2.id = "script2";
         document.body.appendChild(script2);
-        console.log("added script 2");
 
         let script3 = document.createElement('script');
         script3.src = "/js/game_logic.js";
         script3.id = "script3";
-        document.body.appendChild(script3);
-        console.log("added script 3"); }, 100);
+        document.body.appendChild(script3); }, 100);
 }
 
 
@@ -139,7 +164,6 @@ async function form_listener(e) {
     } else if (submit_id === 'start-game') {
         const user = JSON.parse(data.get('user'));
         render_cards_game(user);
-        set_cards_game_scripts();
 
     } else if (submit_id === 'win-submit') {
         const updatedUser = await api.update_rank(data);
@@ -167,3 +191,9 @@ function init() {
 }
 
 init();
+
+const socket = io();
+
+socket.on('connect', () => {
+    console.log("CONNECTION", socket.id);
+});

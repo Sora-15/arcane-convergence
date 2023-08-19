@@ -1,4 +1,4 @@
-//EJS Compiled Views - This file was automatically generated on Thu Aug 17 2023 20:19:39 GMT+0200 (Central European Summer Time)
+//EJS Compiled Views - This file was automatically generated on Sat Aug 19 2023 16:36:13 GMT+0200 (Central European Summer Time)
  ejs.views_include = function(locals) {
      console.log("views_include_setup",locals);
      return function(path, d) {
@@ -248,14 +248,14 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/js/routes.js\"></script>"
+  , __lines = "<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/js/routes.js\"></script>")
-    ; __line = 4
+    ; __append("<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>")
+    ; __line = 5
   }
   return __output;
 } catch (e) {
@@ -377,34 +377,34 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Options View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n<head>\n  <title>Arcane Convergence - Options</title>\n  <link rel=\"stylesheet\" href=\"/css/options.css\">\n  <link rel=\"stylesheet\" href=\"/css/styles.css\">\n</head>\n\n<body>\n    <div class=\"background\"></div>\n    <h1 class=\"page-title\">Arcane Convergence</h1>\n\n    <form action=\"/game/cards_game\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n      <input class=\"options\" id=\"start-game\" type=\"submit\" value=\"Start Game\" />\n    </form>\n\n    <form action=\"/game/profile\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n      <input class=\"options\" id=\"profile-settings\" type=\"submit\" value=\"Profile Settings\" />\n    </form>\n\n    <div class=\"ranking\">\n      <h2>Ranking List</h2>\n      \n      <ul>\n        <% rankList.forEach(user => { %>\n          <li>\n            <%= user.username %> - Rank: <%= user.rank %> </p>\n          </li>\n        <% }) %>\n      </ul>\n\n    </div>\n\n    <%- include (\"includes/scripts\") %>\n\n</body>\n</html>"
+  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Options View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n\n<head>\n  <title>Arcane Convergence - Options</title>\n  <link rel=\"stylesheet\" href=\"/css/options.css\">\n  <link rel=\"stylesheet\" href=\"/css/styles.css\">\n</head>\n\n<body>\n  <div class=\"background\"></div>\n  <h1 class=\"page-title\">Arcane Convergence</h1>\n\n  <div id=\"option-buttons\">\n    <form action=\"/game/cards_game\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value=<%- JSON.stringify(user) %> />\n      <input class=\"options\" id=\"start-game\" type=\"submit\" value=\"Start Game\" />\n    </form>\n\n    <form action=\"/game/profile\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value=<%- JSON.stringify(user) %> />\n      <input class=\"options\" id=\"profile-settings\" type=\"submit\" value=\"Profile Settings\" />\n    </form>\n  </div>\n\n  <div class=\"ranking\">\n    <h2>Ranking List</h2>\n\n    <ul>\n      <% rankList.forEach(user=> { %>\n        <li>\n          <%= user.username %> - Rank: <%= user.rank %>\n        </li>\n        <% }) %>\n    </ul>\n\n  </div>\n\n  <%- include (\"includes/scripts\") %>\n\n</body>\n\n</html>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Options View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n<head>\n  <title>Arcane Convergence - Options</title>\n  <link rel=\"stylesheet\" href=\"/css/options.css\">\n  <link rel=\"stylesheet\" href=\"/css/styles.css\">\n</head>\n\n<body>\n    <div class=\"background\"></div>\n    <h1 class=\"page-title\">Arcane Convergence</h1>\n\n    <form action=\"/game/cards_game\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value= ")
-    ; __line = 24
+    ; __append("<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Options View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n\n<head>\n  <title>Arcane Convergence - Options</title>\n  <link rel=\"stylesheet\" href=\"/css/options.css\">\n  <link rel=\"stylesheet\" href=\"/css/styles.css\">\n</head>\n\n<body>\n  <div class=\"background\"></div>\n  <h1 class=\"page-title\">Arcane Convergence</h1>\n\n  <div id=\"option-buttons\">\n    <form action=\"/game/cards_game\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value=")
+    ; __line = 26
     ; __append( JSON.stringify(user) )
-    ; __append(" />\n      <input class=\"options\" id=\"start-game\" type=\"submit\" value=\"Start Game\" />\n    </form>\n\n    <form action=\"/game/profile\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value= ")
-    ; __line = 29
+    ; __append(" />\n      <input class=\"options\" id=\"start-game\" type=\"submit\" value=\"Start Game\" />\n    </form>\n\n    <form action=\"/game/profile\" method=\"post\">\n      <input class=\"user\" type=\"hidden\" name=\"user\" value=")
+    ; __line = 31
     ; __append( JSON.stringify(user) )
-    ; __append(" />\n      <input class=\"options\" id=\"profile-settings\" type=\"submit\" value=\"Profile Settings\" />\n    </form>\n\n    <div class=\"ranking\">\n      <h2>Ranking List</h2>\n      \n      <ul>\n        ")
-    ; __line = 37
-    ;  rankList.forEach(user => { 
-    ; __append("\n          <li>\n            ")
-    ; __line = 39
+    ; __append(" />\n      <input class=\"options\" id=\"profile-settings\" type=\"submit\" value=\"Profile Settings\" />\n    </form>\n  </div>\n\n  <div class=\"ranking\">\n    <h2>Ranking List</h2>\n\n    <ul>\n      ")
+    ; __line = 40
+    ;  rankList.forEach(user=> { 
+    ; __append("\n        <li>\n          ")
+    ; __line = 42
     ; __append(escapeFn( user.username ))
     ; __append(" - Rank: ")
     ; __append(escapeFn( user.rank ))
-    ; __append(" </p>\n          </li>\n        ")
-    ; __line = 41
+    ; __append("\n        </li>\n        ")
+    ; __line = 44
     ;  }) 
-    ; __append("\n      </ul>\n\n    </div>\n\n    ")
-    ; __line = 46
-    ; __append( include ("includes/scripts") )
-    ; __append("\n\n</body>\n</html>")
+    ; __append("\n    </ul>\n\n  </div>\n\n  ")
     ; __line = 49
+    ; __append( include ("includes/scripts") )
+    ; __append("\n\n</body>\n\n</html>")
+    ; __line = 53
   }
   return __output;
 } catch (e) {
@@ -552,6 +552,67 @@ try {
     ; __append( include("includes/footer") )
     ; __append("\n\n</body>\n</html>")
     ; __line = 48
+  }
+  return __output;
+} catch (e) {
+  rethrow(e, __lines, __filename, __line, escapeFn);
+}
+
+}
+
+ejs.views_waiting_room = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
+) {
+rethrow = rethrow || function rethrow(err, str, flnm, lineno, esc) {
+  var lines = str.split('\n');
+  var start = Math.max(lineno - 3, 0);
+  var end = Math.min(lines.length, lineno + 3);
+  var filename = esc(flnm);
+  // Error context
+  var context = lines.slice(start, end).map(function (line, i){
+    var curr = i + start + 1;
+    return (curr == lineno ? ' >> ' : '    ')
+      + curr
+      + '| '
+      + line;
+  }).join('\n');
+
+  // Alter exception message
+  err.path = filename;
+  err.message = (filename || 'ejs') + ':'
+    + lineno + '\n'
+    + context + '\n\n'
+    + err.message;
+
+  throw err;
+};
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+var __line = 1
+  , __lines = "<h1> <%= msg %> </h1>"
+  , __filename = undefined;
+try {
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
+    ; __append("<h1> ")
+    ; __append(escapeFn( msg ))
+    ; __append(" </h1>")
   }
   return __output;
 } catch (e) {

@@ -10,6 +10,7 @@
 -->
 
 <html>
+
 <head>
   <title>Arcane Convergence - Options</title>
   <link rel="stylesheet" href="/css/options.css">
@@ -17,33 +18,36 @@
 </head>
 
 <body>
-    <div class="background"></div>
-    <h1 class="page-title">Arcane Convergence</h1>
+  <div class="background"></div>
+  <h1 class="page-title">Arcane Convergence</h1>
 
+  <div id="option-buttons">
     <form action="/game/cards_game" method="post">
-      <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+      <input class="user" type="hidden" name="user" value=<%- JSON.stringify(user) %> />
       <input class="options" id="start-game" type="submit" value="Start Game" />
     </form>
 
     <form action="/game/profile" method="post">
-      <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+      <input class="user" type="hidden" name="user" value=<%- JSON.stringify(user) %> />
       <input class="options" id="profile-settings" type="submit" value="Profile Settings" />
     </form>
+  </div>
 
-    <div class="ranking">
-      <h2>Ranking List</h2>
-      
-      <ul>
-        <% rankList.forEach(user => { %>
-          <li>
-            <%= user.username %> - Rank: <%= user.rank %> </p>
-          </li>
+  <div class="ranking">
+    <h2>Ranking List</h2>
+
+    <ul>
+      <% rankList.forEach(user=> { %>
+        <li>
+          <%= user.username %> - Rank: <%= user.rank %>
+        </li>
         <% }) %>
-      </ul>
+    </ul>
 
-    </div>
+  </div>
 
-    <%- include ("includes/scripts") %>
+  <%- include ("includes/scripts") %>
 
 </body>
+
 </html>
