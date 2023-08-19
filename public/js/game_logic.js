@@ -39,8 +39,10 @@ function fight(cardGroup1, cardGroup2) {
 
     const typeDamage = computeTypeDamage(card1.type, card2.type);
     // Faster card attacks the slowest
-    scard.HP = scard.HP - Math.floor(fcard.attack * typeDamage);
+    let damage = Math.floor(fcard.attack * typeDamage);
+    scard.HP = scard.HP - damage;
     updateStatValue(scard, 0);
+    showDamage(damage);
 
     // Check if card has HP left
     if (scard.HP <= 0) {
@@ -51,17 +53,21 @@ function fight(cardGroup1, cardGroup2) {
         }
 
     } else {
-        // Slower card attacks the fastest
-        fcard.HP = fcard.HP - Math.floor(scard.attack * typeDamage);
-        updateStatValue(fcard, 0);
-
-        // Check if card has HP left
-        if (fcard.HP <= 0) {
-            fcardGroup.remove();
-            if (checkGameOver()) {
-                gameOver();
+        //Wait two seconds before the other attack
+        setTimeout(function() {
+            // Slower card attacks the fastest
+            damage = Math.floor(scard.attack * typeDamage);
+            fcard.HP = fcard.HP - damage;
+            updateStatValue(fcard, 0);
+            showDamage(damage);
+            // Check if card has HP left
+            if (fcard.HP <= 0) {
+                fcardGroup.remove();
+                if (checkGameOver()) {
+                    gameOver();
+                }
             }
-        }
+        }, 2000);    
     }
 }
 
@@ -165,4 +171,13 @@ function startRound() {
     if (!cardGroup1 || !cardGroup2) return;
 
     fight(cardGroup1, cardGroup2);
+}
+
+function showDamage(dmg) {
+    const damage = document.getElementById('damage');
+    damage.innerHTML = dmg;
+    damage.style.display = 'block';
+    setTimeout(function() {
+        damage.style.display = 'none';
+    }, 1000);
 }

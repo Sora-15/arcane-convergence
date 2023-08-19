@@ -127,7 +127,7 @@ function drawCard(card, x, y) {
   cardRect.stroke({color: 'black', width: 2});
 
   // Create the text for name and type of the card
-  const cardType = draw.text(card.type).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'})
+  const cardType = draw.text(card.type).move(5, 2.5).font({family: 'cursive', size: 10, weight: 'bold'});
   const cardName = draw.text(card.name).move(5, 80).font({family: 'cursive', size: 13, weight: 'bold'})
 
 

@@ -74,13 +74,13 @@ body {
   background-color: #FFA500;
 }
 
-.game-over-text {
+#damage {
   font-size: 48px;
   font-weight: bold;
   text-align: center;
   position: fixed;
   top: 50%;
-  left: 50%;
+  left: 70%;
   transform: translate(-50%, -50%);
   z-index: 9999;
   color: red;
