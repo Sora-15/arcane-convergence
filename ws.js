@@ -20,7 +20,7 @@ function init(server) {
             }
         });
 
-        socket.on('try.match', data => {
+        socket.on('try.match', user => {
 
             console.log("tried match");
 
@@ -35,18 +35,28 @@ function init(server) {
                 console.log("player2: " + socket.id);
                 playersCount++;
                 socket.emit('join.game');
+                let player1 = connected_players['Player1'];
+                io.to(player1).emit('join.game');
 
             } else {
-                socket.emit('watch.game', {});
+                socket.emit('watch.game');
             }
             console.log("playersCount: " + playersCount);
         });
 
-        socket.on('start.game', data => {
-            socket.emit('play.game');
-            let player1 = connected_players['Player1'];
-            io.to(player1).emit('play.game');
+        socket.on('start.game', user => {
+            //Send opponent data to both players
+            if (socket.id === connected_players['Player2']) {
+                let player1 = connected_players['Player1'];
+                io.to(player1).emit('play.game', user);
 
+            } else if (socket.id === connected_players['Player1']) {
+                let player2 = connected_players['Player2'];
+                io.to(player2).emit('play.game', user);
+
+            } else {
+                throw new Error("socket id not recognized");
+            }
         });
 
 

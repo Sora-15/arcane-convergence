@@ -23,12 +23,23 @@
     <div id="game">
 
       <!-- Profile Section -->
-      <div class="profile-section">
+      <div class="profile-section" id="user-section">
         <img alt="Profile Picture" class="profile-picture" src=<%- user.propic %>>
 
         <div class="profile-info">
           <p class="username"><%- user.username %></p>
           <p class="rank"> Rank: <%- user.rank %></p>
+        </div>
+
+      </div>
+
+      <!-- Profile Section -->
+      <div class="profile-section" id="opponent-section">
+        <img alt="Profile Picture" class="profile-picture" src=<%- opponent.propic %>>
+
+        <div class="profile-info">
+          <p class="username"><%- opponent.username %></p>
+          <p class="rank"> Rank: <%- opponent.rank %></p>
         </div>
 
       </div>

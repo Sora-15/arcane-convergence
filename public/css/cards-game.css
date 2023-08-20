@@ -97,6 +97,10 @@ body {
   transform: translateY(-50%);
 }
 
+#opponent-section {
+  top: 10%;
+}
+
 .profile-picture {
   width: 150px;
   height: 150px;

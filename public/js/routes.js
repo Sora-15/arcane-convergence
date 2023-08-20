@@ -44,7 +44,7 @@ function render_profile_settings(user) {
 
 function render_cards_game(user) {    
     
-    socket.emit('try.match');
+    socket.emit('try.match', user);
 
     socket.on('wait.opponent', data => {
         console.log("waiting opponent");
@@ -55,7 +55,7 @@ function render_cards_game(user) {
 
     socket.on('join.game', data => {
         console.log("joining game");
-        socket.emit('start.game');
+        socket.emit('start.game', user);
     });
 
     socket.on('watch.game', data => {
@@ -65,9 +65,10 @@ function render_cards_game(user) {
         });
     });
 
-    socket.on('play.game', data => {
+    socket.on('play.game', opponent => {
         document.querySelector("html").innerHTML = ejs.views_cards_game({
-            user: user
+            user: user,
+            opponent: opponent
         });
         set_cards_game_scripts();
     });

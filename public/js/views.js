@@ -1,4 +1,4 @@
-//EJS Compiled Views - This file was automatically generated on Sat Aug 19 2023 17:08:03 GMT+0200 (Central European Summer Time)
+//EJS Compiled Views - This file was automatically generated on Sun Aug 20 2023 14:37:30 GMT+0200 (Central European Summer Time)
  ejs.views_include = function(locals) {
      console.log("views_include_setup",locals);
      return function(path, d) {
@@ -50,13 +50,13 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Play View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n  <head>\n    <title> Arcane Convergence </title>\n    <link rel=\"stylesheet\" href=\"/css/cards-game.css\">\n    <link rel=\"stylesheet\" href=\"/css/styles.css\">\n  </head>\n\n  <body>\n    <div class=\"background\"></div>\n    \n\n    <div id=\"game\">\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=<%- user.propic %>>\n\n        <div class=\"profile-info\">\n          <p class=\"username\"><%- user.username %></p>\n          <p class=\"rank\"> Rank: <%- user.rank %></p>\n        </div>\n\n      </div>\n\n      <div id=\"other-player\" class=\"players-area\"></div>\n\n      <div id=\"other-player-board\" class=\"board\"></div>\n  \n      <div id=\"player-board\" class=\"board\"></div>\n\n      <div id=\"player\" class=\"players-area\"></div>\n\n      <button data-action=\"fight\" id=\"fight-button\">Fight</button>\n\n      <div id=\"damage\" class=\"damage\"></div>\n\n      <form id=\"winnerForm\" method=\"post\" action=\"/game/over\">\n        <input type=\"hidden\" id=\"winner\" name=\"winner\" value=\"\" />\n        <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n        <button id=\"win-submit\" type=\"submit\">\n      </form>\n    </div>\n\n    <%- include (\"includes/scripts\") %>\n  </body>\n</html>"
+  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Play View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n  <head>\n    <title> Arcane Convergence </title>\n    <link rel=\"stylesheet\" href=\"/css/cards-game.css\">\n    <link rel=\"stylesheet\" href=\"/css/styles.css\">\n  </head>\n\n  <body>\n    <div class=\"background\"></div>\n    \n\n    <div id=\"game\">\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\" id=\"user-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=<%- user.propic %>>\n\n        <div class=\"profile-info\">\n          <p class=\"username\"><%- user.username %></p>\n          <p class=\"rank\"> Rank: <%- user.rank %></p>\n        </div>\n\n      </div>\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\" id=\"opponent-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=<%- opponent.propic %>>\n\n        <div class=\"profile-info\">\n          <p class=\"username\"><%- opponent.username %></p>\n          <p class=\"rank\"> Rank: <%- opponent.rank %></p>\n        </div>\n\n      </div>\n\n      <div id=\"other-player\" class=\"players-area\"></div>\n\n      <div id=\"other-player-board\" class=\"board\"></div>\n  \n      <div id=\"player-board\" class=\"board\"></div>\n\n      <div id=\"player\" class=\"players-area\"></div>\n\n      <button data-action=\"fight\" id=\"fight-button\">Fight</button>\n\n      <div id=\"damage\" class=\"damage\"></div>\n\n      <form id=\"winnerForm\" method=\"post\" action=\"/game/over\">\n        <input type=\"hidden\" id=\"winner\" name=\"winner\" value=\"\" />\n        <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n        <button id=\"win-submit\" type=\"submit\">\n      </form>\n    </div>\n\n    <%- include (\"includes/scripts\") %>\n  </body>\n</html>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Play View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n  <head>\n    <title> Arcane Convergence </title>\n    <link rel=\"stylesheet\" href=\"/css/cards-game.css\">\n    <link rel=\"stylesheet\" href=\"/css/styles.css\">\n  </head>\n\n  <body>\n    <div class=\"background\"></div>\n    \n\n    <div id=\"game\">\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=")
+    ; __append("<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Play View\n\n    Author: Massimo Abderhalden\n\n-->\n\n<html>\n  <head>\n    <title> Arcane Convergence </title>\n    <link rel=\"stylesheet\" href=\"/css/cards-game.css\">\n    <link rel=\"stylesheet\" href=\"/css/styles.css\">\n  </head>\n\n  <body>\n    <div class=\"background\"></div>\n    \n\n    <div id=\"game\">\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\" id=\"user-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=")
     ; __line = 27
     ; __append( user.propic )
     ; __append(">\n\n        <div class=\"profile-info\">\n          <p class=\"username\">")
@@ -65,14 +65,23 @@ try {
     ; __append("</p>\n          <p class=\"rank\"> Rank: ")
     ; __line = 31
     ; __append( user.rank )
+    ; __append("</p>\n        </div>\n\n      </div>\n\n      <!-- Profile Section -->\n      <div class=\"profile-section\" id=\"opponent-section\">\n        <img alt=\"Profile Picture\" class=\"profile-picture\" src=")
+    ; __line = 38
+    ; __append( opponent.propic )
+    ; __append(">\n\n        <div class=\"profile-info\">\n          <p class=\"username\">")
+    ; __line = 41
+    ; __append( opponent.username )
+    ; __append("</p>\n          <p class=\"rank\"> Rank: ")
+    ; __line = 42
+    ; __append( opponent.rank )
     ; __append("</p>\n        </div>\n\n      </div>\n\n      <div id=\"other-player\" class=\"players-area\"></div>\n\n      <div id=\"other-player-board\" class=\"board\"></div>\n  \n      <div id=\"player-board\" class=\"board\"></div>\n\n      <div id=\"player\" class=\"players-area\"></div>\n\n      <button data-action=\"fight\" id=\"fight-button\">Fight</button>\n\n      <div id=\"damage\" class=\"damage\"></div>\n\n      <form id=\"winnerForm\" method=\"post\" action=\"/game/over\">\n        <input type=\"hidden\" id=\"winner\" name=\"winner\" value=\"\" />\n        <input class=\"user\" type=\"hidden\" name=\"user\" value= ")
-    ; __line = 50
+    ; __line = 61
     ; __append( JSON.stringify(user) )
     ; __append(" />\n        <button id=\"win-submit\" type=\"submit\">\n      </form>\n    </div>\n\n    ")
-    ; __line = 55
+    ; __line = 66
     ; __append( include ("includes/scripts") )
     ; __append("\n  </body>\n</html>")
-    ; __line = 57
+    ; __line = 68
   }
   return __output;
 } catch (e) {
