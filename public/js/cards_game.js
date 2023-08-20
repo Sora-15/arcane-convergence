@@ -180,6 +180,31 @@ function drawCard(card, x, y) {
   return cardGroup;
 }
 
+function drawFlippedCard(x, y) {
+  // Create the card group
+  const cardGroup = draw.group().addClass('card');
+
+  let cardWidth = 100;
+  let cardHeight = 150;
+
+  // Create the card rectangle
+  const cardRect = draw.rect(cardWidth, cardHeight);
+  // Create the image for the card
+  const cardImage = draw.image('/illustrations/background-placeholder.jpg');
+  cardImage.size(cardWidth, cardHeight);
+
+  cardGroup.add(cardRect);
+  cardGroup.add(cardImage);
+
+  if (x !== null && y !== null) {
+    // Position the card elements based on the provided x and y coordinates
+    cardRect.attr({x, y});
+    cardImage.attr({x, y});
+  }
+
+  return cardGroup;
+}
+
  // Function to change the size of the card based on given factor
  function resizeCardByFactor(cardGroup, factor) {
   const currentWidth = cardGroup.width();
@@ -206,14 +231,14 @@ function updateStatValue(card, statIndex) {
 
 
 // Function to populate the player area with cards
-function populatePlayerArea(playerAreaId, cards) {
+function populatePlayerArea(cards) {
   const cardWidth = 100;
   const spacing = 10;
 
   let x = 10;
   let y = 0;
 
-  const playerArea = SVG().addTo(`#${playerAreaId}`).size(1000, 250);
+  const playerArea = SVG().addTo("#player").size(1000, 250);
 
   for (let i = cards.length - 1; i >= 0; i--) {
     const cardGroup = drawCard(cards[i], x, y);
@@ -225,17 +250,32 @@ function populatePlayerArea(playerAreaId, cards) {
     x += cardWidth + spacing;
 
     //Add event listener to place card on board when clicked
-    let boardAreaId;
-    if (playerAreaId === 'player') {
-      boardAreaId = 'player-board';
-    } else {
-      boardAreaId = 'other-player-board';
-    }
+    const boardAreaId = 'player-board';
 
     cardGroup.on('click', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
     cardGroup.on('touch', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
   }
   
+}
+
+function populateOpponentArea() {
+  const cardWidth = 100;
+  const spacing = 10;
+
+  let x = 10;
+  let y = 0;
+
+  const playerArea = SVG().addTo("#other-player").size(1000, 250);
+
+  for (let i = 7; i >= 0; i--) {
+    const cardGroup = drawFlippedCard(x, y);
+    playerArea.add(cardGroup);
+    cardGroup.data('cardX', x);
+    cardGroup.data('cardY', y);
+
+    // Calculate the position for the next card
+    x += cardWidth + spacing;
+  }
 }
 
 // Function to get the card from the provided ID
@@ -352,24 +392,6 @@ const player1Cards = [
 ];
 
 const player2Cards = [
-  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
-  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60']),
-  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
-  new Card('Hero', '/illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
-  new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
-  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
-  
-];
-
-// Populate the player areas with cards
-populatePlayerArea('player', player1Cards);
-populatePlayerArea('other-player', player2Cards);
-
-//Deck
-/*
-[
   new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
   new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
   new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
@@ -379,4 +401,7 @@ populatePlayerArea('other-player', player2Cards);
   new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
 ];
-*/
+
+// Populate the player areas with cards
+populatePlayerArea(player1Cards);
+populateOpponentArea();

@@ -42,7 +42,7 @@ function fight(cardGroup1, cardGroup2) {
     let damage = Math.floor(fcard.attack * typeDamage);
     scard.HP = scard.HP - damage;
     updateStatValue(scard, 0);
-    showDamage(-damage);
+    showDamage(damage);
 
     // Check if card has HP left
     if (scard.HP <= 0) {
@@ -59,7 +59,7 @@ function fight(cardGroup1, cardGroup2) {
             damage = Math.floor(scard.attack * typeDamage);
             fcard.HP = fcard.HP - damage;
             updateStatValue(fcard, 0);
-            showDamage(-damage);
+            showDamage(damage);
             // Check if card has HP left
             if (fcard.HP <= 0) {
                 fcardGroup.remove();
@@ -173,9 +173,10 @@ function startRound() {
     fight(cardGroup1, cardGroup2);
 }
 
+// Show graphically the damage of the cards
 function showDamage(dmg) {
     const damage = document.getElementById('damage');
-    damage.innerHTML = dmg;
+    damage.innerHTML = -dmg;
     damage.style.display = 'block';
     setTimeout(function() {
         damage.style.display = 'none';
