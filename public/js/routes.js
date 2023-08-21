@@ -44,7 +44,7 @@ function render_profile_settings(user) {
 
 function render_cards_game(user) {    
     
-    socket.emit('try.match', user);
+    socket.emit('try.match');
 
     socket.on('wait.opponent', data => {
         console.log("waiting opponent");

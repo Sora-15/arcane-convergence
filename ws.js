@@ -20,7 +20,7 @@ function init(server) {
             }
         });
 
-        socket.on('try.match', user => {
+        socket.on('try.match', () => {
 
             console.log("tried match");
 
@@ -58,6 +58,16 @@ function init(server) {
                 throw new Error("socket id not recognized");
             }
         });
+
+        socket.on('card.chosen', () => {
+            if (socket.id === connected_players['Player2']) {
+                let player1 = connected_players['Player1'];
+                io.to(player1).emit('opponent.ready');
+            } else  if (socket.id === connected_players['Player1']) {
+                let player2 = connected_players['Player2'];
+                io.to(player2).emit('opponent.ready');
+            }
+        }) 
 
 
     });

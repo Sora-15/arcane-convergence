@@ -142,9 +142,9 @@ function drawCard(card, x, y) {
   cardImage.size(imageWidth, imageHeight);
 
   // Create the text content for the card statistics
-  const hpText = draw.text(card.HPText).move(5, 100).font({ size: 8}).addClass('stat-text');
-  const attackText = draw.text(card.attackText).move(5, 115).font({ size: 8}).addClass('stat-text');
-  const speedText = draw.text(card.speedText).move(5, 130).font({ size: 8}).addClass('stat-text');
+  const hpText = draw.text(card.HPText).font({ size: 8}).addClass('stat-text');
+  const attackText = draw.text(card.attackText).font({ size: 8}).addClass('stat-text');
+  const speedText = draw.text(card.speedText).font({ size: 8}).addClass('stat-text');
 
 
   // Add everything to the cardGroup
@@ -156,16 +156,24 @@ function drawCard(card, x, y) {
   cardGroup.add(attackText);
   cardGroup.add(speedText);
 
-
+  // Position the card elements based on the provided x and y coordinates
   if (x !== null && y !== null) {
-    // Position the card elements based on the provided x and y coordinates
+
+    let hpY = 110;
+    let attackY = 120;
+    let speedY = 130;
+    if (card.name.includes("\n")) {
+      hpY += 10;
+      attackY += 10;
+      speedY += 10;
+    }
     cardRect.attr({x, y});
     cardType.attr({x: x + 5, y: y + 10});
     cardName.attr({x: x + 5, y: y + 90});
     cardImage.attr({ x: x + 8.5, y: y - 5 });
-    hpText.attr({ x: x + 10, y: y + 110 });
-    attackText.attr({ x: x + 10, y: y + 120 });
-    speedText.attr({ x: x + 10, y: y + 130 });
+    hpText.attr({ x: x + 10, y: y + hpY });
+    attackText.attr({ x: x + 10, y: y + attackY });
+    speedText.attr({ x: x + 10, y: y + speedY });
 
   }
 
@@ -229,6 +237,38 @@ function updateStatValue(card, statIndex) {
 
 }
 
+const eventListenersMap = new Map();
+
+// Function to handle the 'placing on board' listener on click
+function handleCardGroupClick(playerArea, boardAreaId, cardGroup) {
+  const clickHandler = function() {
+    placeOnBoard(playerArea, boardAreaId, cardGroup);
+  };
+
+  // Add the event listener on the card
+  cardGroup.on('click', clickHandler);
+
+  // Add the handler on the map
+  if (!eventListenersMap.has(cardGroup)) {
+    eventListenersMap.set(cardGroup, []);
+  }
+
+  eventListenersMap.get(cardGroup).push(clickHandler);
+}
+
+
+// Function to remove all the event listeners of a card
+function removeAllEventListeners(cardGroup) {
+  if (eventListenersMap.has(cardGroup)) {
+      const eventHandlers = eventListenersMap.get(cardGroup);
+      eventHandlers.forEach(handler => {
+          cardGroup.off('click', handler);
+          console.log("removed event listener");
+      });
+      eventListenersMap.delete(cardGroup);
+  }
+}
+
 
 // Function to populate the player area with cards
 function populatePlayerArea(cards) {
@@ -252,8 +292,7 @@ function populatePlayerArea(cards) {
     //Add event listener to place card on board when clicked
     const boardAreaId = 'player-board';
 
-    cardGroup.on('click', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
-    cardGroup.on('touch', () => placeOnBoard(playerArea, boardAreaId, cardGroup));
+    handleCardGroupClick(playerArea, boardAreaId, cardGroup);
   }
   
 }
@@ -280,15 +319,8 @@ function populateOpponentArea() {
 
 // Function to get the card from the provided ID
 function getCardById(cardId) {
-  // Search in player1Cards
+  // Search in playerCards
   for (const card of player1Cards) {
-    if (card.id === cardId) {
-      return card;
-    }
-  }
-  
-  // Search in player2Cards
-  for (const card of player2Cards) {
     if (card.id === cardId) {
       return card;
     }
@@ -372,12 +404,33 @@ function reduceCard(cardGroup) {
 
 const fightButton = document.querySelector("#fight-button");
 fightButton.addEventListener('click', () => {
-  startRound();
-})
+  const playerArea = SVG('#player');
+  const cardGroups = playerArea.find(".card");
+
+  if (!cardGroups) return;
+
+  for (const cardGroup of cardGroups) {
+    removeAllEventListeners(cardGroup);
+  }
+
+  socket.emit('card.chosen');
+
+});
 
 function gameOver() {
   const gameOverText = document.getElementById('gameOverText');
   gameOverText.style.display = 'block';
+}
+
+// Function to place a covered card on the part of the opponent,
+// to signal that he chose his card
+function placeOpponentCard() {
+  const coveredCard = SVG("#other-player").findOne(".card");
+
+  if (!coveredCard) return;
+  const playerArea = SVG("#other-player");
+  const boardAreaId = 'other-player-board';
+  placeOnBoard(playerArea, boardAreaId, coveredCard);
 }
 
 const player1Cards = [
@@ -385,18 +438,7 @@ const player1Cards = [
   new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
   new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
   new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
-  new Card('Hero', '/illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
-  new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
-];
-
-const player2Cards = [
-  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
-  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
-  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
-  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
-  new Card('Hero', '/illustrations/Spells-master-placeholder.jpg', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
   new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
   new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
@@ -405,3 +447,7 @@ const player2Cards = [
 // Populate the player areas with cards
 populatePlayerArea(player1Cards);
 populateOpponentArea();
+
+socket.on('opponent.ready', () => {
+  placeOpponentCard();
+});
