@@ -46,19 +46,20 @@ function render_cards_game(user) {
     
     socket.emit('try.match');
 
-    socket.on('wait.opponent', data => {
+    socket.on('wait.opponent', () => {
         console.log("waiting opponent");
         document.querySelector("#option-buttons").innerHTML = ejs.views_waiting_room({
             msg: "Waiting opponent..."
         })
     });
 
-    socket.on('join.game', data => {
+    socket.on('join.game', () => {
         console.log("joining game");
         socket.emit('start.game', user);
     });
 
-    socket.on('watch.game', data => {
+    //TODO fix
+    socket.on('watch.game', () => {
         console.log("watching game");
         document.querySelector("html").innerHTML = ejs.views_cards_game({
             user: user
@@ -94,7 +95,8 @@ function set_cards_game_scripts() {
         let script3 = document.createElement('script');
         script3.src = "/js/game_logic.js";
         script3.id = "script3";
-        document.body.appendChild(script3); }, 100);
+        document.body.appendChild(script3); }, 200);
+
 }
 
 

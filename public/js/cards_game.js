@@ -86,6 +86,10 @@ class Card {
     }
     this.#stats[0] = `HP: ${newValue}`;
   }
+
+  set id(newId) {
+    this.#id = newId;
+  }
   
   // Method to generate a unique identifier for each card
   static generateId() {
@@ -190,7 +194,7 @@ function drawCard(card, x, y) {
 
 function drawFlippedCard(x, y) {
   // Create the card group
-  const cardGroup = draw.group().addClass('card');
+  const cardGroup = draw.group();
 
   let cardWidth = 100;
   let cardHeight = 150;
@@ -209,6 +213,8 @@ function drawFlippedCard(x, y) {
     cardRect.attr({x, y});
     cardImage.attr({x, y});
   }
+
+  cardGroup.addClass("card");
 
   return cardGroup;
 }
@@ -263,7 +269,6 @@ function removeAllEventListeners(cardGroup) {
       const eventHandlers = eventListenersMap.get(cardGroup);
       eventHandlers.forEach(handler => {
           cardGroup.off('click', handler);
-          console.log("removed event listener");
       });
       eventListenersMap.delete(cardGroup);
   }
@@ -325,37 +330,34 @@ function getCardById(cardId) {
       return card;
     }
   }
-  console.log("Invalid ID");
+
+  for (const card of player2Cards) {
+    if (card.id === cardId) {
+      return card;
+    }
+  }
+  throw new Error("Invalid ID");
 }
 
 // Function to get the cardGroup from the provided ID
 function getCardGroupById(cardId) {
-  let cardGroups1 = SVG('#player').find('.card');
-  let cardGroups2 = SVG('#other-player').find('.card');
+  let cardGroups = SVG('#player').find('.card');
   const cardOnBoard1 = SVG('#player-board').find('.card');
-  const cardOnBoard2 = SVG('#other-player-board').find('.card');
+  const cardOnBoard2  =SVG('#other-player-board').find('.card');
   
-  // Add card on board to player cards
-  cardGroups1.push(cardOnBoard1[0]);
-  cardGroups2.push(cardOnBoard2[0]);
+  // Add cards on board to player cards
+  cardGroups.push(cardOnBoard1[0]);
+  cardGroups.push(cardOnBoard2[0]);
 
-  // Search for the ID in the first player cards
-  for (let i = 0; i < cardGroups1.length; i++) {
+  // Search for the ID in the cards
+  for (let i = 0; i < cardGroups.length; i++) {
 
-    if (cardGroups1[i].data('cardId') === cardId) {
-      return cardGroups1[i];
+    if (cardGroups[i].data('cardId') === cardId) {
+      return cardGroups[i];
     }
   }
 
-  //Search for the ID in the second player cards
-  for (let i = 0; i < cardGroups2.length; i++) {
-
-    if (cardGroups2[i].data('cardId') === cardId) {
-      return cardGroups2[i];
-    }
-  }
-
-  console.log("Invalid cardID");
+  throw new Error("Invalid CardID");
 }
 
 
@@ -372,9 +374,15 @@ function placeOnBoard(playerArea, boardAreaId, cardGroup) {
     // Check if the board already has a card
     if (existingCardGroup) {
       existingCardGroup.remove();
-      playerArea.add(existingCardGroup);
-      resizeCardByFactor(existingCardGroup, 0.5);
-      existingCardGroup.move(existingCardGroup.data('cardX'), existingCardGroup.data('cardY'));
+
+      const cardX = existingCardGroup.data('cardX');
+      const cardY = existingCardGroup.data('cardY');
+
+      if (cardX != undefined && cardY != undefined) {
+        playerArea.add(existingCardGroup);
+        resizeCardByFactor(existingCardGroup, 0.5);
+        existingCardGroup.move(cardX, cardY);
+      }
     }
     existingSvg.add(cardGroup);
 
@@ -405,32 +413,33 @@ function reduceCard(cardGroup) {
 const fightButton = document.querySelector("#fight-button");
 fightButton.addEventListener('click', () => {
   const playerArea = SVG('#player');
-  const cardGroups = playerArea.find(".card");
 
+  // Check if there is a card on the board
+  if (!SVG('#player-board').findOne('.card')) return;
+
+  fightButton.disabled = true;
+
+  const cardGroups = playerArea.find(".card");
   if (!cardGroups) return;
 
   for (const cardGroup of cardGroups) {
     removeAllEventListeners(cardGroup);
   }
 
-  socket.emit('card.chosen');
-
+  const cardId = SVG('#player-board').findOne('.card').data('cardId');
+  socket.emit('card.chosen', cardId);
 });
 
-function gameOver() {
-  const gameOverText = document.getElementById('gameOverText');
-  gameOverText.style.display = 'block';
-}
 
-// Function to place a covered card on the part of the opponent,
+// Function to place a flipped card on the part of the opponent,
 // to signal that he chose his card
 function placeOpponentCard() {
-  const coveredCard = SVG("#other-player").findOne(".card");
+  const flippedCard = SVG("#other-player").findOne(".card");
 
-  if (!coveredCard) return;
+  if (!flippedCard) return;
   const playerArea = SVG("#other-player");
   const boardAreaId = 'other-player-board';
-  placeOnBoard(playerArea, boardAreaId, coveredCard);
+  placeOnBoard(playerArea, boardAreaId, flippedCard);
 }
 
 const player1Cards = [
@@ -444,10 +453,80 @@ const player1Cards = [
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
 ];
 
+//The ID of the opponent cards will be changed dinamically
+const player2Cards = [
+  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
+  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
+  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
+  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
+  new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
+  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
+  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
+];
+
+socket.on('opponent.ready', () => {
+  console.log("opponent.ready called");
+  placeOpponentCard();
+});
+
+
+socket.on('request.cards', () => {
+  //The log is not printed
+  console.log("request.cards called");
+  let cardsId = [];
+  for (const card of player1Cards) {
+    cardsId.push(card.id);
+  }
+  if (!cardsId) throw new Error("Player cards requested not found");
+  
+  socket.emit('send.cards', cardsId);
+});
+
+
+socket.on('receive.cards', cardsId => {
+  if (cardsId.length != player2Cards.length) {
+    throw new Error("Cards number doesn't match");
+  }
+
+  for (let i = 0; i < cardsId.length; i++) {
+    player2Cards[i].id = cardsId[i];
+  }
+});
+
+
+socket.on('showdown', cardId => {
+  let  boardArea = SVG("#other-player-board").get(0);
+  if (!boardArea) {
+    boardArea = SVG().addTo("#other-player-board").size(1000, 350);
+  }
+
+  // Remove the flipped card if present
+  const flippedCard = boardArea.findOne(".card");
+  if (flippedCard) {
+    flippedCard.remove();
+  }
+
+  //Draw the card on the opponent board
+  const cardGroup = drawCard(getCardById(cardId), 340, 0);
+  const opponentArea = SVG("#other-player").get(0); 
+  placeOnBoard(opponentArea, "other-player-board", cardGroup);
+
+  startRound();
+
+  // Fight button can be used again for next round
+  document.querySelector("#fight-button").disabled = false;
+  const playerArea = SVG("#player").get(0);
+  const playerCards = playerArea.find(".card");
+
+  for (const card of playerCards) {
+    handleCardGroupClick(playerArea, "player-board", card);
+  }
+
+
+});
+
+
 // Populate the player areas with cards
 populatePlayerArea(player1Cards);
 populateOpponentArea();
-
-socket.on('opponent.ready', () => {
-  placeOpponentCard();
-});

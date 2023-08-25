@@ -1,4 +1,4 @@
-//EJS Compiled Views - This file was automatically generated on Sun Aug 20 2023 18:05:34 GMT+0200 (Central European Summer Time)
+//EJS Compiled Views - This file was automatically generated on Tue Aug 22 2023 18:59:22 GMT+0200 (Central European Summer Time)
  ejs.views_include = function(locals) {
      console.log("views_include_setup",locals);
      return function(path, d) {

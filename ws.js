@@ -1,6 +1,8 @@
 const io = require('socket.io')();
 connected_players = {};
 let playersCount = 0;
+let readyCount = 0;
+let firstChosen;
 
 function init(server) {
 
@@ -46,30 +48,32 @@ function init(server) {
 
         socket.on('start.game', user => {
             //Send opponent data to both players
-            if (socket.id === connected_players['Player2']) {
-                let player1 = connected_players['Player1'];
-                io.to(player1).emit('play.game', user);
-
-            } else if (socket.id === connected_players['Player1']) {
-                let player2 = connected_players['Player2'];
-                io.to(player2).emit('play.game', user);
-
-            } else {
-                throw new Error("socket id not recognized");
-            }
+            socket.broadcast.emit('play.game', user);
+            
+            setTimeout(function () {
+                socket.emit('request.cards');
+            }, 2000);
         });
 
-        socket.on('card.chosen', () => {
-            if (socket.id === connected_players['Player2']) {
-                let player1 = connected_players['Player1'];
-                io.to(player1).emit('opponent.ready');
-            } else  if (socket.id === connected_players['Player1']) {
-                let player2 = connected_players['Player2'];
-                io.to(player2).emit('opponent.ready');
+        socket.on('send.cards', cardsId => {
+            //Send opponent data to the players
+            socket.broadcast.emit('receive.cards', cardsId);
+        });
+
+
+        socket.on('card.chosen', cardId => {
+            if (!readyCount) {
+                socket.broadcast.emit('opponent.ready');
+                firstChosen = cardId;
+                readyCount++;
+
+            } else {
+                socket.broadcast.emit('opponent.ready');
+                socket.emit('showdown', firstChosen);
+                socket.broadcast.emit('showdown', cardId);
+                readyCount = 0;
             }
-        }) 
-
-
+        });
     });
 }
 

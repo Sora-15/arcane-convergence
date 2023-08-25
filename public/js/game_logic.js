@@ -20,6 +20,8 @@ function fight(cardGroup1, cardGroup2) {
     let scardGroup;
     const card1 = getCardById(cardGroup1.data('cardId'));
     const card2 = getCardById(cardGroup2.data('cardId'));
+    const opponentCardId = SVG("#player-board").findOne(".card").data("cardId");
+    const flippedCard =  SVG("#other-player").findOne(".card");
 
 
 
@@ -46,11 +48,12 @@ function fight(cardGroup1, cardGroup2) {
 
     // Check if card has HP left
     if (scard.HP <= 0) {
+        console.log("slowest card ID: " + scard.id);
+        console.log("opponent card ID: " + opponentCardId);
+        if (scard.id === opponentCardId && flippedCard) {
+           flippedCard.remove();
+        } 
         scardGroup.remove();
-        
-        if (checkGameOver()) {
-            gameOver();
-        }
 
     } else {
         //Wait two seconds before the other attack
@@ -62,10 +65,12 @@ function fight(cardGroup1, cardGroup2) {
             showDamage(damage);
             // Check if card has HP left
             if (fcard.HP <= 0) {
-                fcardGroup.remove();
-                if (checkGameOver()) {
-                    gameOver();
+                console.log("fastest card ID: " + fcard.id);
+                console.log("opponent card ID: " + opponentCardId);
+                if (scard.id === opponentCardId && flippedCard) {
+                    flippedCard.remove();
                 }
+                fcardGroup.remove();
             }
         }, 2000);    
     }
