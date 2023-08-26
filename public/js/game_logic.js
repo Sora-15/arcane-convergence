@@ -20,8 +20,6 @@ function fight(cardGroup1, cardGroup2) {
     let scardGroup;
     const card1 = getCardById(cardGroup1.data('cardId'));
     const card2 = getCardById(cardGroup2.data('cardId'));
-    const opponentCardId = SVG("#player-board").findOne(".card").data("cardId");
-    const flippedCard =  SVG("#other-player").findOne(".card");
 
 
 
@@ -47,13 +45,15 @@ function fight(cardGroup1, cardGroup2) {
     showDamage(damage);
 
     // Check if card has HP left
-    if (scard.HP <= 0) {
-        console.log("slowest card ID: " + scard.id);
-        console.log("opponent card ID: " + opponentCardId);
-        if (scard.id === opponentCardId && flippedCard) {
-           flippedCard.remove();
-        } 
+    if (scard.HP <= 0) { 
         scardGroup.remove();
+
+        // If opponent card, update player2Cards
+        if (!scard.player1) {
+            player2Cards = player2Cards.filter(card => {
+                return card.id != scard.id
+            });
+        }
 
     } else {
         //Wait two seconds before the other attack
@@ -65,12 +65,14 @@ function fight(cardGroup1, cardGroup2) {
             showDamage(damage);
             // Check if card has HP left
             if (fcard.HP <= 0) {
-                console.log("fastest card ID: " + fcard.id);
-                console.log("opponent card ID: " + opponentCardId);
-                if (scard.id === opponentCardId && flippedCard) {
-                    flippedCard.remove();
-                }
                 fcardGroup.remove();
+
+                // If opponent card, update player2Cards
+                if (!fcard.player1) {
+                    player2Cards = player2Cards.filter(card => {
+                        return card.id != fcard.id
+                    });
+                }
             }
         }, 2000);    
     }

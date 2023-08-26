@@ -25,10 +25,14 @@ class Card {
 
   #id = Card.generateId();
 
-  constructor(type, image, name, stats) {
+  //true if player1, false if player2
+  #player1;
+
+  constructor(type, image, name, stats, player1) {
     this.#type = type;
     this.#image = image;
     this.#name = name;
+    this.#player1 = player1;
 
     //Check if stats number match the expected one
     if (stats.length == 3) {
@@ -78,6 +82,10 @@ class Card {
 
   get id() {
     return this.#id;
+  }
+
+  get player1() {
+    return this.#player1;
   }
 
   set HP(newValue) {
@@ -197,12 +205,12 @@ function drawFlippedCard(x, y) {
   const cardGroup = draw.group();
 
   let cardWidth = 100;
-  let cardHeight = 150;
+  let cardHeight = 138;
 
   // Create the card rectangle
   const cardRect = draw.rect(cardWidth, cardHeight);
   // Create the image for the card
-  const cardImage = draw.image('/illustrations/background-placeholder.jpg');
+  const cardImage = draw.image('/illustrations/cards-background.png');
   cardImage.size(cardWidth, cardHeight);
 
   cardGroup.add(cardRect);
@@ -302,16 +310,26 @@ function populatePlayerArea(cards) {
   
 }
 
-function populateOpponentArea() {
+function populateOpponentArea(cardsNumber) {
   const cardWidth = 100;
   const spacing = 10;
 
   let x = 10;
   let y = 0;
 
-  const playerArea = SVG().addTo("#other-player").size(1000, 250);
+  let playerArea = SVG("#other-player").get(0);
+  if (!playerArea) {
+    playerArea = SVG().addTo("#other-player").size(1000, 250);
+  }
+  const prevCardGroups = playerArea.find(".card"); 
 
-  for (let i = 7; i >= 0; i--) {
+  // Remove all flipped cards already present
+  for (const card of prevCardGroups) {
+    card.remove();
+  }
+
+  // Draw the right number of cards
+  for (cardsNumber; cardsNumber > 0; cardsNumber--) {
     const cardGroup = drawFlippedCard(x, y);
     playerArea.add(cardGroup);
     cardGroup.data('cardX', x);
@@ -443,26 +461,26 @@ function placeOpponentCard() {
 }
 
 const player1Cards = [
-  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
-  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
-  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
-  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
-  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
-  new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
+  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], true),
+  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], true),
+  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100'], true),
+  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90'], true),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
+  new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
+  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
+  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
 ];
 
 //The ID of the opponent cards will be changed dinamically
-const player2Cards = [
-  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90']),
-  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110']),
-  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100']),
-  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90']),
-  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75']),
-  new Card('Nemesis', '/illustrations/Thief-placeholder.jpg', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130']),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50']),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'])
+let player2Cards = [
+  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], false),
+  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], false),
+  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100'], false),
+  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 360', 'Attack: 90', 'Speed: 90'], false),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
+  new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
+  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
+  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
 socket.on('opponent.ready', () => {
@@ -514,6 +532,16 @@ socket.on('showdown', cardId => {
 
   startRound();
 
+  // Remove the opponent card after the round
+  const opponentCard = opponentArea.findOne(".card");
+  if (opponentCard) {
+    opponentCard.remove();
+  }
+
+  //Repopulate opponent deck with the right #cards
+  console.log("player2 cards:  " + player2Cards.length);
+  populateOpponentArea(player2Cards.length);
+
   // Fight button can be used again for next round
   document.querySelector("#fight-button").disabled = false;
   const playerArea = SVG("#player").get(0);
@@ -529,4 +557,4 @@ socket.on('showdown', cardId => {
 
 // Populate the player areas with cards
 populatePlayerArea(player1Cards);
-populateOpponentArea();
+populateOpponentArea(8);
