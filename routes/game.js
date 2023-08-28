@@ -121,12 +121,15 @@ router.post("/over", (req, res) => {
     const user = JSON.parse(req.body.user);
     let rankingChange;
     let newRank;
+    let matchWon;
 
     if (winner === "player1") {
         rankingChange = 10;
+        matchWon = true;
 
     } else if (winner == "player2") {
         rankingChange = -10;
+        matchWon = false;
     } else {
         res.status(500).send("winner undefined");
     }
@@ -141,16 +144,24 @@ router.post("/over", (req, res) => {
     const password = user.password;
     const propic = user.propic;
     const updatedUser = {username: username, password: password, rank: newRank, propic: propic};
+    let result;
+        if (matchWon) {
+            result = "You Win!";
+        } else {
+            result = "You Lose...";
+        }
+
+    const jsonRes = {user: updatedUser, result: result};
 
     model.users.updateOne({username: username}, 
         { $set: {rank: newRank}})
         .then(() => {
             res.format({
                 'text/html': () => {
-                    res.render("cards_game", {user: updatedUser});
+                    res.render("game_over", {user: updatedUser, result: result});
                 },
                 'application/json': () => {
-                    res.status(200).json(updatedUser);
+                    res.status(200).json(jsonRes);
                 }    
             });
     });

@@ -457,6 +457,7 @@ function placeOpponentCard() {
   if (!flippedCard) return;
   const playerArea = SVG("#other-player");
   const boardAreaId = 'other-player-board';
+
   placeOnBoard(playerArea, boardAreaId, flippedCard);
 }
 
@@ -532,15 +533,12 @@ socket.on('showdown', cardId => {
 
   startRound();
 
-  // Remove the opponent card after the round
-  const opponentCard = opponentArea.findOne(".card");
-  if (opponentCard) {
-    opponentCard.remove();
-  }
-
   //Repopulate opponent deck with the right #cards
-  console.log("player2 cards:  " + player2Cards.length);
+  console.log("player 2 cards: " + player2Cards.length);
+  // TODO fix asynchronous problem (startRound finish executing after this function)
   populateOpponentArea(player2Cards.length);
+
+  checkGameOver();
 
   // Fight button can be used again for next round
   document.querySelector("#fight-button").disabled = false;

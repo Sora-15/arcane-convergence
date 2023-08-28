@@ -24,7 +24,7 @@ function fight(cardGroup1, cardGroup2) {
 
 
     // Decide which card is faster
-    if (card1.speed > card2.speed) {
+    if (card1.speed >= card2.speed) {
         fcard = card1;
         scard = card2;
         fcardGroup = cardGroup1;
@@ -50,7 +50,10 @@ function fight(cardGroup1, cardGroup2) {
 
         // If opponent card, update player2Cards
         if (!scard.player1) {
+            console.log("scard.id: " + scard.id);
             player2Cards = player2Cards.filter(card => {
+                console.log("card id: " + card.id);
+                console.log(card.id === scard.id)
                 return card.id != scard.id
             });
         }
@@ -69,7 +72,10 @@ function fight(cardGroup1, cardGroup2) {
 
                 // If opponent card, update player2Cards
                 if (!fcard.player1) {
+                    console.log("fcard.id: " + fcard.id);
                     player2Cards = player2Cards.filter(card => {
+                        console.log("card id: " + card.id);
+                        console.log(card.id === fcard.id);
                         return card.id != fcard.id
                     });
                 }
@@ -125,8 +131,7 @@ function computeTypeDamage(type1, type2) {
            }
 
         default:
-            console.log("Invalid types");
-            return -1;
+            throw new Error("Invalid types");
     } 
 }
 
@@ -150,14 +155,14 @@ function checkGameOver() {
         document.getElementById("winner").value = "player2";
         const form = document.getElementById("winnerForm");
         const submitButton = document.getElementById('win-submit');
-        form.requestSubmit(submitButton);
+        submitButton.click();
         return true;
 
     } else if (cardGroups2.length === 0) {
         document.getElementById("winner").value = "player1";
         const form = document.getElementById("winnerForm");
         const submitButton = document.getElementById('win-submit');
-        form.requestSubmit(submitButton);
+        submitButton.click();
         return true;
     }
     return false;
@@ -177,7 +182,12 @@ function startRound() {
     // Check that both cards are on the board
     if (!cardGroup1 || !cardGroup2) return;
 
-    fight(cardGroup1, cardGroup2);
+    // Avoid differences from players perspectives
+    if (player1) {
+        fight(cardGroup1, cardGroup2);
+    } else {
+        fight(cardGroup2, cardGroup1);
+    }
 }
 
 // Show graphically the damage of the cards

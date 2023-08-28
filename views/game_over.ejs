@@ -1,0 +1,38 @@
+<!--
+    Web Atelier 2023
+    Re-take Project
+    Arcane Convergence
+
+    Game Over View
+
+    Author: Massimo Abderhalden
+
+-->
+<html>
+    <head>
+        <title> Game Over </title>
+        <link rel="stylesheet" href="/css/game-over.css">
+        <link rel="stylesheet" href="/css/styles.css">
+    </head>
+
+    <body>
+        <div class="background"></div>
+
+        <div class="game-over">
+
+            <h1 class="result"><%- result %></h1>
+            <p> <%- user.username %></p>
+            <img class="propic" src=<%- user.propic %> alt="User Profile Picture">
+            <p class="rank">New Rank: <%- user.rank %> </p>
+
+            <div class="buttons">
+                <form action="" id="rematch">
+                    <input class="options" type="submit" value="Rematch" />
+                </form>
+                <form action="" id="back-to-main">
+                    <input class="options" type="submit" value="Back to Main" />
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

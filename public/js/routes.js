@@ -9,6 +9,8 @@
  *
  */
 
+let player1 = false;
+
 //Render error messages during login or registration
 function render_error(errorMessage) {
     document.getElementsByClassName("errorMessage")[0].innerHTML = errorMessage;
@@ -42,6 +44,13 @@ function render_profile_settings(user) {
     });
 }
 
+function render_game_over(user, result) {
+    document.querySelector("html").innerHTML = ejs.views_game_over({
+        user: user,
+        result: result
+    });
+}
+
 function render_cards_game(user) {    
     
     socket.emit('try.match');
@@ -50,7 +59,9 @@ function render_cards_game(user) {
         console.log("waiting opponent");
         document.querySelector("#option-buttons").innerHTML = ejs.views_waiting_room({
             msg: "Waiting opponent..."
-        })
+        });
+        player1 = true;
+
     });
 
     socket.on('join.game', () => {
@@ -169,8 +180,11 @@ async function form_listener(e) {
         render_cards_game(user);
 
     } else if (submit_id === 'win-submit') {
-        const updatedUser = await api.update_rank(data);
-        render_cards_game(updatedUser);
+        const json = await api.update_rank(data);
+        const updatedUser = json.user;
+        const result = json.result;
+        
+        render_game_over(updatedUser, result);
     }
     init();
 

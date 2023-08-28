@@ -1,4 +1,4 @@
-//EJS Compiled Views - This file was automatically generated on Sat Aug 26 2023 16:40:55 GMT+0200 (Central European Summer Time)
+//EJS Compiled Views - This file was automatically generated on Mon Aug 28 2023 16:42:35 GMT+0200 (Central European Summer Time)
  ejs.views_include = function(locals) {
      console.log("views_include_setup",locals);
      return function(path, d) {
@@ -82,6 +82,75 @@ try {
     ; __append( include ("includes/scripts") )
     ; __append("\n  </body>\n</html>")
     ; __line = 68
+  }
+  return __output;
+} catch (e) {
+  rethrow(e, __lines, __filename, __line, escapeFn);
+}
+
+}
+
+ejs.views_game_over = function(locals, escapeFn, include = ejs.views_include(locals), rethrow
+) {
+rethrow = rethrow || function rethrow(err, str, flnm, lineno, esc) {
+  var lines = str.split('\n');
+  var start = Math.max(lineno - 3, 0);
+  var end = Math.min(lines.length, lineno + 3);
+  var filename = esc(flnm);
+  // Error context
+  var context = lines.slice(start, end).map(function (line, i){
+    var curr = i + start + 1;
+    return (curr == lineno ? ' >> ' : '    ')
+      + curr
+      + '| '
+      + line;
+  }).join('\n');
+
+  // Alter exception message
+  err.path = filename;
+  err.message = (filename || 'ejs') + ':'
+    + lineno + '\n'
+    + context + '\n\n'
+    + err.message;
+
+  throw err;
+};
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+var __line = 1
+  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Over View\n\n    Author: Massimo Abderhalden\n\n-->\n<html>\n    <head>\n        <title> Game Over </title>\n        <link rel=\"stylesheet\" href=\"/css/styles.css\">\n    </head>\n\n    <body>\n        <div class=\"background\"></div>\n\n        <div class=\"game-over\">\n\n            <h1 class=\"result\"><%- result %></h1>\n            <img class=\"propic\" src=<%- user.propic %> alt=\"User Profile Picture\">\n            <p class=\"rank\">New Rank: <%- user.rank %> </p>\n\n            <div class=\"options\">\n                <button class=\"rematch\">Rematch</button>\n                <button class=\"back-to-main\">Back to Main</button>\n            </div>\n        </div>\n    </body>\n</html>"
+  , __filename = undefined;
+try {
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+  with (locals || {}) {
+    ; __append("<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Over View\n\n    Author: Massimo Abderhalden\n\n-->\n<html>\n    <head>\n        <title> Game Over </title>\n        <link rel=\"stylesheet\" href=\"/css/styles.css\">\n    </head>\n\n    <body>\n        <div class=\"background\"></div>\n\n        <div class=\"game-over\">\n\n            <h1 class=\"result\">")
+    ; __line = 22
+    ; __append( result )
+    ; __append("</h1>\n            <img class=\"propic\" src=")
+    ; __line = 23
+    ; __append( user.propic )
+    ; __append(" alt=\"User Profile Picture\">\n            <p class=\"rank\">New Rank: ")
+    ; __line = 24
+    ; __append( user.rank )
+    ; __append(" </p>\n\n            <div class=\"options\">\n                <button class=\"rematch\">Rematch</button>\n                <button class=\"back-to-main\">Back to Main</button>\n            </div>\n        </div>\n    </body>\n</html>")
+    ; __line = 32
   }
   return __output;
 } catch (e) {
