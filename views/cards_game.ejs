@@ -57,7 +57,7 @@
       <div id="damage" class="damage"></div>
 
       <form id="winnerForm" method="post" action="/game/over">
-        <input type="hidden" id="winner" name="winner" value="" />
+        <input type="hidden" id="winner" name="winner" value="player1" />
         <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
         <button id="win-submit" type="submit">
       </form>

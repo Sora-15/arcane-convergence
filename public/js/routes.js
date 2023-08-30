@@ -10,6 +10,7 @@
  */
 
 let player1 = false;
+let activeListeners = false;
 
 //Render error messages during login or registration
 function render_error(errorMessage) {
@@ -51,17 +52,13 @@ function render_game_over(user, result) {
     });
 }
 
-function render_cards_game(user) {    
-    
-    socket.emit('try.match');
-
+function addSocketListeners(user) {
     socket.on('wait.opponent', () => {
         console.log("waiting opponent");
         document.querySelector("#option-buttons").innerHTML = ejs.views_waiting_room({
             msg: "Waiting opponent..."
         });
         player1 = true;
-
     });
 
     socket.on('join.game', () => {
@@ -82,33 +79,20 @@ function render_cards_game(user) {
             user: user,
             opponent: opponent
         });
-        set_cards_game_scripts();
+        // set/reset everything to start a new game
+        draw = SVG().addTo('#game').size(0, 0);
+        populatePlayerArea(player1Cards);
+        populateOpponentArea(8);
+        addFightButtonListener();
+        init();
     });
 
+    socket.on('winner', () => {
+        const form = document.getElementById("winnerForm");
+        form.dispatchEvent(new Event("submit"));
+    });
 }
 
-
-
-
-function set_cards_game_scripts() {
-    let script1 = document.createElement("script");
-    script1.src = "/js/svg.min.js";
-    script1.id = "script1";
-    document.body.appendChild(script1);
-      
-    // Ensure that SVG library is loaded first
-    setTimeout(function() {
-        let script2 = document.createElement("script");
-        script2.src = "/js/cards_game.js";
-        script2.id = "script2";
-        document.body.appendChild(script2);
-
-        let script3 = document.createElement('script');
-        script3.src = "/js/game_logic.js";
-        script3.id = "script3";
-        document.body.appendChild(script3); }, 200);
-
-}
 
 
 async function a_listener(e) {
@@ -128,7 +112,15 @@ async function a_listener(e) {
 async function form_listener(e) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const submit_id = e.submitter.id;
+
+    let submit_id;
+    if (e.submitter) {
+        submit_id = e.submitter.id;
+    } else {
+        // The only automatic submit
+        submit_id = 'win-submit';
+    }
+
     console.log("submit_id: " + submit_id);
     
 
@@ -160,7 +152,7 @@ async function form_listener(e) {
         const user = JSON.parse(data.get('user'));
         render_profile_settings(user);
 
-    } else if (submit_id === "go-back") {
+    } else if (submit_id === "go-back" || submit_id === "back-to-main") {
         const user = JSON.parse(data.get('user'));
         render_options(user);
 
@@ -176,8 +168,13 @@ async function form_listener(e) {
             render_options(json);
         }
     } else if (submit_id === 'start-game') {
-        const user = JSON.parse(data.get('user'));
-        render_cards_game(user);
+        // Add socket listeners for the first game
+        if (!activeListeners) {
+            const user = JSON.parse(data.get('user'));
+            addSocketListeners(user);
+            activeListeners = true;
+        }
+        socket.emit('try.match');
 
     } else if (submit_id === 'win-submit') {
         const json = await api.update_rank(data);

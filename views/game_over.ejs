@@ -29,8 +29,9 @@
                 <form action="" id="rematch">
                     <input class="options" type="submit" value="Rematch" />
                 </form>
-                <form action="" id="back-to-main">
-                    <input class="options" type="submit" value="Back to Main" />
+                <form method="post" action="/game/back_to_options">
+                    <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
+                    <input class="options" type="submit" id="back-to-main" value="Back to Main" />
                 </form>
             </div>
         </div>

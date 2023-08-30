@@ -56,6 +56,9 @@ function fight(cardGroup1, cardGroup2) {
                 console.log(card.id === scard.id)
                 return card.id != scard.id
             });
+
+            //Repopulate opponent deck with the right #cards
+            populateOpponentArea(player2Cards.length);
         }
 
     } else {
@@ -78,6 +81,8 @@ function fight(cardGroup1, cardGroup2) {
                         console.log(card.id === fcard.id);
                         return card.id != fcard.id
                     });
+                    //Repopulate opponent deck with the right #cards
+                    populateOpponentArea(player2Cards.length);
                 }
             }
         }, 2000);    
@@ -135,36 +140,19 @@ function computeTypeDamage(type1, type2) {
     } 
 }
 
-// Function to check if any of the players have no cards left
+// Function to check if the player have no cards left
 function checkGameOver() {
-    let cardGroups1 = SVG('#player').find('.card');
-    let cardGroups2 = SVG('#other-player').find('.card');
-    const cardOnBoard1 = SVG('#player-board').find('.card');
-    const cardOnBoard2 = SVG('#other-player-board').find('.card');
-        
-    // Add card on board to player cards
-    if (cardOnBoard1[0]) {
-        cardGroups1.push(cardOnBoard1[0]);
-    }
-    if (cardOnBoard2[0]) {
-        cardGroups2.push(cardOnBoard2[0]);
-    }
+    const cardGroups = SVG('#player').find('.card');
+    const cardOnBoard = SVG('#player-board').find('.card');
 
-
-    if (cardGroups1.length === 0) {
+    if (cardGroups.length === 0 && cardOnBoard.length === 0) {
         document.getElementById("winner").value = "player2";
         const form = document.getElementById("winnerForm");
-        const submitButton = document.getElementById('win-submit');
-        submitButton.click();
-        return true;
-
-    } else if (cardGroups2.length === 0) {
-        document.getElementById("winner").value = "player1";
-        const form = document.getElementById("winnerForm");
-        const submitButton = document.getElementById('win-submit');
-        submitButton.click();
+        form.dispatchEvent(new Event("submit"));
+        socket.emit('match.over');
         return true;
     }
+
     return false;
 }
 
