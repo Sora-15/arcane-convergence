@@ -118,3 +118,28 @@ body {
 #winnerForm {
   display: none;
 }
+
+@media screen and (max-width: 767px) {
+  #other-player {
+    display: none;
+  }
+
+  #fight-button {
+    right: -100px;
+  }
+
+  .board {
+    position: relative;
+    top: 300;
+}
+
+  #player {
+    position: relative;
+    top: 550px;
+    left: 90px;
+  }
+
+  #user-section {
+    top: 99%;
+  }
+}

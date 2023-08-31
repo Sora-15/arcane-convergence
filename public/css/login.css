@@ -129,3 +129,29 @@ body {
     max-width: 900px;
     text-align: center;
   }
+
+  #short-description {
+    display: none;
+  }
+  @media screen and (max-width: 767px) {
+    .login-background {
+      background-position: center center; 
+    }
+
+    #long-description {
+      display: none;
+    }
+
+    #short-description {
+      display: block;
+    }
+
+    .container {
+      left: 30%;
+    }
+
+    #register-container {
+      top: 33%;
+      padding: 25px;
+    }
+  }
