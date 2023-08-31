@@ -29,7 +29,7 @@ router.post("/registration", async (req, res) => {
     const password = req.body.password;
     const confirmPassword = req.body.confirmPassword;
     const existingUser = await model.users.findOne({ username });
-    const user = { username: username, password: password, rank: 0, propic: "/illustrations/background-placeholder.jpg"};
+    const user = { username: username, password: password, rank: 0, propic: "/illustrations/login-background.jpg"};
 
     if (existingUser) {
         res.status(200).json("Username already taken");

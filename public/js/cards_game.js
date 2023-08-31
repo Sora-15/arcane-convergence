@@ -488,18 +488,31 @@ const defaultPlayer2Cards = [
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
-let player1Cards = defaultPlayer1Cards;
-//The ID of the opponent cards will be changed dinamically
-let player2Cards = defaultPlayer2Cards;
+let player1Cards = [
+  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], true),
+  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], true),
+  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100'], true),
+  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], true),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
+  new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
+  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
+  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
+];
 
-socket.on('opponent.ready', () => {
-  console.log("opponent.ready called");
-  placeOpponentCard();
-});
+// The ID of the opponent cards will be changed dynamically
+let player2Cards = [
+  new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], false),
+  new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], false),
+  new Card('Nemesis', '/illustrations/Doppelganger.png', 'Shadow\nDoppelganger', ['HP: 200', 'Attack: 100', 'Speed: 100'], false),
+  new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], false),
+  new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
+  new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
+  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
+  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
+];
 
 
 socket.on('request.cards', () => {
-  //The log is not printed
   console.log("request.cards called");
   let cardsId = [];
   for (const card of player1Cards) {
@@ -560,7 +573,24 @@ socket.on('showdown', async cardId => {
 });
 
 socket.on('reset.cards', () => {
-  console.log("resetting cards");
-  player1Cards = defaultPlayer1Cards;
-  player2Cards = defaultPlayer2Cards;
-})
+  console.log("resetting cards:");
+  for (const card of defaultPlayer1Cards) {
+    console.log("defaultPlayer1Cards HP: " + card.HP);
+  }
+
+  for (const card of player1Cards) {
+    console.log("player1Cards HP before: " + card.HP);
+  }
+
+  for (let i = 0; i < defaultPlayer1Cards.length; i++) {
+    player1Cards[i].HP = defaultPlayer1Cards[i].HP;
+  }
+
+  for (let i = 0; i < defaultPlayer2Cards.length; i++) {
+    player2Cards[i] = defaultPlayer2Cards[i];
+  }
+ 
+  for (const card of player1Cards) {
+    console.log("player1Cards HP after: " + card.HP);
+  }
+});

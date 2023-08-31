@@ -26,10 +26,7 @@
             <p class="rank">New Rank: <%- user.rank %> </p>
 
             <div class="buttons">
-                <form action="" id="rematch">
-                    <input class="options" type="submit" value="Rematch" />
-                </form>
-                <form method="post" action="/game/back_to_options">
+                <form method="post" action="/game/back_to_options" id="back">
                     <input class="user" type="hidden" name="user" value= <%- JSON.stringify(user) %> />
                     <input class="options" type="submit" id="back-to-main" value="Back to Main" />
                 </form>

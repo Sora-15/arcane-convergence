@@ -1,4 +1,4 @@
-//EJS Compiled Views - This file was automatically generated on Tue Aug 29 2023 20:06:32 GMT+0200 (Central European Summer Time)
+//EJS Compiled Views - This file was automatically generated on Thu Aug 31 2023 13:40:20 GMT+0200 (Central European Summer Time)
  ejs.views_include = function(locals) {
      console.log("views_include_setup",locals);
      return function(path, d) {
@@ -134,7 +134,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Over View\n\n    Author: Massimo Abderhalden\n\n-->\n<html>\n    <head>\n        <title> Game Over </title>\n        <link rel=\"stylesheet\" href=\"/css/game-over.css\">\n        <link rel=\"stylesheet\" href=\"/css/styles.css\">\n    </head>\n\n    <body>\n        <div class=\"background\"></div>\n\n        <div class=\"game-over\">\n\n            <h1 class=\"result\"><%- result %></h1>\n            <p> <%- user.username %></p>\n            <img class=\"propic\" src=<%- user.propic %> alt=\"User Profile Picture\">\n            <p class=\"rank\">New Rank: <%- user.rank %> </p>\n\n            <div class=\"buttons\">\n                <form action=\"\" id=\"rematch\">\n                    <input class=\"options\" type=\"submit\" value=\"Rematch\" />\n                </form>\n                <form method=\"post\" action=\"/game/back_to_options\">\n                    <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n                    <input class=\"options\" type=\"submit\" id=\"back-to-main\" value=\"Back to Main\" />\n                </form>\n            </div>\n        </div>\n    </body>\n</html>"
+  , __lines = "<!--\n    Web Atelier 2023\n    Re-take Project\n    Arcane Convergence\n\n    Game Over View\n\n    Author: Massimo Abderhalden\n\n-->\n<html>\n    <head>\n        <title> Game Over </title>\n        <link rel=\"stylesheet\" href=\"/css/game-over.css\">\n        <link rel=\"stylesheet\" href=\"/css/styles.css\">\n    </head>\n\n    <body>\n        <div class=\"background\"></div>\n\n        <div class=\"game-over\">\n\n            <h1 class=\"result\"><%- result %></h1>\n            <p> <%- user.username %></p>\n            <img class=\"propic\" src=<%- user.propic %> alt=\"User Profile Picture\">\n            <p class=\"rank\">New Rank: <%- user.rank %> </p>\n\n            <div class=\"buttons\">\n                <form method=\"post\" action=\"/game/back_to_options\" id=\"back\">\n                    <input class=\"user\" type=\"hidden\" name=\"user\" value= <%- JSON.stringify(user) %> />\n                    <input class=\"options\" type=\"submit\" id=\"back-to-main\" value=\"Back to Main\" />\n                </form>\n            </div>\n        </div>\n    </body>\n</html>"
   , __filename = undefined;
 try {
   var __output = "";
@@ -152,11 +152,11 @@ try {
     ; __append(" alt=\"User Profile Picture\">\n            <p class=\"rank\">New Rank: ")
     ; __line = 26
     ; __append( user.rank )
-    ; __append(" </p>\n\n            <div class=\"buttons\">\n                <form action=\"\" id=\"rematch\">\n                    <input class=\"options\" type=\"submit\" value=\"Rematch\" />\n                </form>\n                <form method=\"post\" action=\"/game/back_to_options\">\n                    <input class=\"user\" type=\"hidden\" name=\"user\" value= ")
-    ; __line = 33
+    ; __append(" </p>\n\n            <div class=\"buttons\">\n                <form method=\"post\" action=\"/game/back_to_options\" id=\"back\">\n                    <input class=\"user\" type=\"hidden\" name=\"user\" value= ")
+    ; __line = 30
     ; __append( JSON.stringify(user) )
     ; __append(" />\n                    <input class=\"options\" type=\"submit\" id=\"back-to-main\" value=\"Back to Main\" />\n                </form>\n            </div>\n        </div>\n    </body>\n</html>")
-    ; __line = 39
+    ; __line = 36
   }
   return __output;
 } catch (e) {
@@ -332,14 +332,14 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>"
+  , __lines = "<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>\n<script src=\"/js/svg.min.js\"></script>\n<script src=\"/js/cards_game.js\"></script>\n<script src=\"/js/game_logic.js\"></script>"
   , __filename = undefined;
 try {
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
   with (locals || {}) {
-    ; __append("<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>")
-    ; __line = 5
+    ; __append("<script src=\"/js/api-client.js\"></script>\n<script src=\"/js/ejs.min.js\"></script>\n<script src=\"/js/views.js\"></script>\n<script src=\"/socket.io/socket.io.js\"></script>\n<script src=\"/js/routes.js\"></script>\n<script src=\"/js/svg.min.js\"></script>\n<script src=\"/js/cards_game.js\"></script>\n<script src=\"/js/game_logic.js\"></script>")
+    ; __line = 8
   }
   return __output;
 } catch (e) {

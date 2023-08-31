@@ -81,6 +81,9 @@ function addSocketListeners(user) {
         });
         // set/reset everything to start a new game
         draw = SVG().addTo('#game').size(0, 0);
+        for (const card of player1Cards) {
+            console.log("player1Cards HP in play.game: " + card.HP);
+          }
         populatePlayerArea(player1Cards);
         populateOpponentArea(8);
         addFightButtonListener();
@@ -91,6 +94,15 @@ function addSocketListeners(user) {
         const form = document.getElementById("winnerForm");
         form.dispatchEvent(new Event("submit"));
     });
+}
+
+
+function removeSocketListeners() {
+    socket.off('wait.opponent');
+    socket.off('join.game');
+    socket.off('watch.game');
+    socket.off('play.game');
+    socket.off('winner');
 }
 
 
@@ -168,12 +180,11 @@ async function form_listener(e) {
             render_options(json);
         }
     } else if (submit_id === 'start-game') {
-        // Add socket listeners for the first game
-        if (!activeListeners) {
-            const user = JSON.parse(data.get('user'));
-            addSocketListeners(user);
-            activeListeners = true;
-        }
+        removeSocketListeners();
+        
+        const user = JSON.parse(data.get('user'));
+        addSocketListeners(user);
+
         socket.emit('try.match');
 
     } else if (submit_id === 'win-submit') {
