@@ -74,6 +74,12 @@ body {
   background-color: #FFA500;
 }
 
+#fight-button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
 #damage {
   font-size: 48px;
   font-weight: bold;

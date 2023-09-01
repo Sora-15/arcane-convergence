@@ -81,7 +81,7 @@ function fight(cardGroup1, cardGroup2) {
                         }
                         resolve();
                     }); 
-                }, 2000);    
+                }, 1000);    
             }
         });
     }); 

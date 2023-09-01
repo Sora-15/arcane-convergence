@@ -586,7 +586,7 @@ const defaultPlayer1Cards = [
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
   new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
+  new Card('Ethereal', '/illustrations/Goddess.png', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
 ];
 
 const defaultPlayer2Cards = [
@@ -597,7 +597,7 @@ const defaultPlayer2Cards = [
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
   new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
+  new Card('Ethereal', '/illustrations/Goddess.png', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
 let player1Cards = [
@@ -608,7 +608,7 @@ let player1Cards = [
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
   new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
+  new Card('Ethereal', '/illustrations/Goddess.png', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
 ];
 
 // The ID of the opponent cards will be changed dynamically
@@ -620,7 +620,7 @@ let player2Cards = [
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
   new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
-  new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
+  new Card('Ethereal', '/illustrations/Goddess.png', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
 
