@@ -516,6 +516,59 @@ function doppelgangerAbility(myCard, opponentCard, opponentCardGroup) {
   }
 }
 
+function delay(ms) {
+  return new Promise((resolve) => {
+      setTimeout(resolve, ms);
+  });
+}
+
+async function spellsMasterAbility(myCard, opponentCard) {
+  // Check if both cards still on board
+  const myCardGroup = SVG('#player-board').findOne('.card');
+  const opponentCardGroup = SVG('#other-player-board').findOne('.card');
+  if (!myCardGroup || !opponentCardGroup) return;
+
+  if (opponentCard.name === 'Spells Master' 
+    && opponentCard.name === myCard.name) {
+
+      const heal = Math.floor((myCard.HP + opponentCard.HP) / 8);
+
+      await delay(1000);
+
+      opponentCard.HP = opponentCard.HP + heal;
+      updateStatValue(opponentCard, 0, opponentCardGroup);
+      await showDamage(-heal);
+      console.log("opponent heal");
+
+      await delay(1000);
+
+      myCard.HP = myCard.HP + heal;
+      updateStatValue(myCard, 0, myCardGroup);
+      await showDamage(-heal);
+      console.log("my heal");
+
+  } else {
+
+    if (opponentCard.name === 'Spells Master') {
+      await delay(1000);
+      const heal = Math.floor(myCard.HP / 4);
+      opponentCard.HP = opponentCard.HP + heal;
+      updateStatValue(opponentCard, 0, opponentCardGroup);
+      await showDamage(-heal);
+      console.log("opponent heal");
+    }
+  
+    if (myCard.name === 'Spells Master') {
+      await delay(1000);
+      const heal = Math.floor(opponentCard.HP / 4);
+      myCard.HP = myCard.HP + heal;
+      updateStatValue(myCard, 0, myCardGroup);
+      await showDamage(-heal);
+      console.log(" heal");
+    }
+  }
+}
+
 const defaultPlayer1Cards = [
   new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], true),
   new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], true),
@@ -585,7 +638,7 @@ socket.on('receive.cards', cardsId => {
 });
 
 
-socket.on('showdown', async cardId => {
+socket.on('showdown', cardId => {
   let  boardArea = SVG("#other-player-board").get(0);
   if (!boardArea) {
     boardArea = SVG().addTo("#other-player-board").size(1000, 350);
@@ -616,21 +669,22 @@ socket.on('showdown', async cardId => {
   doppelgangerAbility(myCard, opponentCard, opponentCardGroup);
 
 
-  await new Promise((resolve) => {
-    startRound();
-    resolve();
+  
+    startRound().then(() => {
+      checkGameOver();
+
+      // Spells Master ability
+      spellsMasterAbility(myCard, opponentCard);
+
+      // Fight button can be used again for next round
+      document.querySelector("#fight-button").disabled = false;
+      const playerArea = SVG("#player").get(0);
+      const playerCards = playerArea.find(".card");
+
+      for (const card of playerCards) {
+        handleCardGroupClick(playerArea, "player-board", card);
+      }
   });
-
-  checkGameOver();
-
-  // Fight button can be used again for next round
-  document.querySelector("#fight-button").disabled = false;
-  const playerArea = SVG("#player").get(0);
-  const playerCards = playerArea.find(".card");
-
-  for (const card of playerCards) {
-    handleCardGroupClick(playerArea, "player-board", card);
-  }
 });
 
 socket.on('reset.cards', () => {

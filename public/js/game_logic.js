@@ -12,75 +12,81 @@
 // Function to make two cards fight
 function fight(cardGroup1, cardGroup2) {
 
-    if (!cardGroup1 || !cardGroup2) return;
+    return new Promise((resolve) => {
+        if (!cardGroup1 || !cardGroup2) return;
 
-    let fcard;
-    let scard;
-    let fcardGroup;
-    let scardGroup;
-    const card1 = getCardById(cardGroup1.data('cardId'));
-    const card2 = getCardById(cardGroup2.data('cardId'));
+        let fcard;
+        let scard;
+        let fcardGroup;
+        let scardGroup;
+        const card1 = getCardById(cardGroup1.data('cardId'));
+        const card2 = getCardById(cardGroup2.data('cardId'));
 
 
 
-    // Decide which card is faster
-    if (card1.speed >= card2.speed) {
-        fcard = card1;
-        scard = card2;
-        fcardGroup = cardGroup1;
-        scardGroup = cardGroup2;
-    
-    } else {
-        fcard = card2;
-        scard = card1;
-        fcardGroup = cardGroup2;
-        scardGroup = cardGroup1;
-    }
-
-    const typeDamage = computeTypeDamage(card1.type, card2.type);
-    // Faster card attacks the slowest
-    let damage = Math.floor(fcard.attack * typeDamage);
-    scard.HP = scard.HP - damage;
-    updateStatValue(scard, 0);
-    showDamage(damage);
-
-    // Check if card has HP left
-    if (scard.HP <= 0) { 
-        scardGroup.remove();
-
-        // If opponent card, update player2Cards
-        if (!scard.player1) {
-            player2Cards = player2Cards.filter(card => {
-                return card.id != scard.id
-            });
-
-            //Repopulate opponent deck with the right #cards
-            populateOpponentArea(player2Cards.length);
+        // Decide which card is faster
+        if (card1.speed >= card2.speed) {
+            fcard = card1;
+            scard = card2;
+            fcardGroup = cardGroup1;
+            scardGroup = cardGroup2;
+        
+        } else {
+            fcard = card2;
+            scard = card1;
+            fcardGroup = cardGroup2;
+            scardGroup = cardGroup1;
         }
 
-    } else {
-        //Wait two seconds before the other attack
-        setTimeout(function() {
-            // Slower card attacks the fastest
-            damage = Math.floor(scard.attack * typeDamage);
-            fcard.HP = fcard.HP - damage;
-            updateStatValue(fcard, 0);
-            showDamage(damage);
+        const typeDamage = computeTypeDamage(card1.type, card2.type);
+        // Faster card attacks the slowest
+        let damage = Math.floor(fcard.attack * typeDamage);
+        scard.HP = scard.HP - damage;
+        updateStatValue(scard, 0);
+        showDamage(damage).then(() => {
+            console.log("fist damage");
             // Check if card has HP left
-            if (fcard.HP <= 0) {
-                fcardGroup.remove();
+            if (scard.HP <= 0) { 
+                scardGroup.remove();
 
                 // If opponent card, update player2Cards
-                if (!fcard.player1) {
+                if (!scard.player1) {
                     player2Cards = player2Cards.filter(card => {
-                        return card.id != fcard.id
+                        return card.id != scard.id
                     });
+
                     //Repopulate opponent deck with the right #cards
                     populateOpponentArea(player2Cards.length);
                 }
+                resolve();
+            } else {
+                //Wait two seconds before the other attack
+                setTimeout(function() {
+                    // Slower card attacks the fastest
+                    damage = Math.floor(scard.attack * typeDamage);
+                    fcard.HP = fcard.HP - damage;
+                    updateStatValue(fcard, 0);
+                    showDamage(damage).then(() => {
+                        console.log("second damage");
+                        // Check if card has HP left
+                        if (fcard.HP <= 0) {
+                            fcardGroup.remove();
+
+                            // If opponent card, update player2Cards
+                            if (!fcard.player1) {
+                                player2Cards = player2Cards.filter(card => {
+                                    return card.id != fcard.id
+                                });
+                                //Repopulate opponent deck with the right #cards
+                                populateOpponentArea(player2Cards.length);
+                            }
+                        }
+                        resolve();
+                    }); 
+                }, 2000);    
             }
-        }, 2000);    
-    }
+        });
+    }); 
 }
 
 /**
@@ -153,31 +159,53 @@ function checkGameOver() {
 
 // Function to start a round of cards battle
 function startRound() {
-    const boardArea1 = SVG('#player-board');
-    const boardArea2 = SVG('#other-player-board');
+    return new Promise((resolve) => {
 
-    if (!boardArea1 || !boardArea2) return;
+    
+        const boardArea1 = SVG('#player-board');
+        const boardArea2 = SVG('#other-player-board');
 
-    const cardGroup1 = boardArea1.findOne('.card');
-    const cardGroup2 = boardArea2.findOne('.card');
+        if (!boardArea1 || !boardArea2) return;
 
-    // Check that both cards are on the board
-    if (!cardGroup1 || !cardGroup2) return;
+        const cardGroup1 = boardArea1.findOne('.card');
+        const cardGroup2 = boardArea2.findOne('.card');
 
-    // Avoid differences from players perspectives
-    if (player1) {
-        fight(cardGroup1, cardGroup2);
-    } else {
-        fight(cardGroup2, cardGroup1);
-    }
+        // Check that both cards are on the board
+        if (!cardGroup1 || !cardGroup2) return;
+
+        // Avoid differences from players perspectives
+        if (player1) {
+            fight(cardGroup1, cardGroup2).then(() => {
+                resolve();
+            })
+        } else {
+            fight(cardGroup2, cardGroup1).then(() => {
+                resolve();
+            });
+        }
+    });
 }
 
-// Show graphically the damage of the cards
+/**
+ * Show graphically the damage of the cards.
+ * @param {Number} dmg damage received. 
+ * if dmg value is negative, it is a healing. 
+ */
 function showDamage(dmg) {
-    const damage = document.getElementById('damage');
-    damage.innerHTML = -dmg;
-    damage.style.display = 'block';
-    setTimeout(function() {
-        damage.style.display = 'none';
-    }, 1000);
+    return new Promise((resolve) => {
+        const damage = document.getElementById('damage');
+        damage.innerHTML = -dmg;
+
+        if (dmg < 0) {
+            damage.style.color = 'green';
+        } else {
+            damage.style.color = 'red';
+        }
+        damage.style.display = 'block';
+
+        setTimeout(function() {
+            damage.style.display = 'none';
+            resolve();
+        }, 1000);
+    });
 }
