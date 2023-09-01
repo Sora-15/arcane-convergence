@@ -81,9 +81,6 @@ function addSocketListeners(user) {
         });
         // set/reset everything to start a new game
         draw = SVG().addTo('#game').size(0, 0);
-        for (const card of player1Cards) {
-            console.log("player1Cards HP in play.game: " + card.HP);
-          }
         populatePlayerArea(player1Cards);
         populateOpponentArea(8);
         addFightButtonListener();

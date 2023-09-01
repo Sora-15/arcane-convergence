@@ -16,6 +16,7 @@ body {
     background-image: url('../illustrations/login-background.jpg');
     background-size: cover;
     opacity: 0.85;
+    background-position: center center; 
   }
 
   .page-title {
@@ -134,10 +135,7 @@ body {
     display: none;
   }
   @media screen and (max-width: 767px) {
-    .login-background {
-      background-position: center center; 
-    }
-
+    
     #long-description {
       display: none;
     }

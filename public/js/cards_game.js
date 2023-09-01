@@ -95,6 +95,14 @@ class Card {
     this.#stats[0] = `HP: ${newValue}`;
   }
 
+  set attack(newValue) {
+    this.#stats[1] = `Attack: ${newValue}`;
+  }
+
+  set speed(newValue) {
+    this.#stats[2] = `Speed: ${newValue}`;
+  }
+
   set id(newId) {
     this.#id = newId;
   }
@@ -241,13 +249,21 @@ function drawFlippedCard(x, y) {
 
 
 // Function to graphically update a statistic value
-function updateStatValue(card, statIndex) {
+function updateStatValue(card, statIndex, cardGroup) {
+  console.log("updating stats");
+  let actualCardGroup;
+  if (!cardGroup) {
+    actualCardGroup = getCardGroupById(card.id);
+    
+  } else {
+    actualCardGroup = cardGroup;
+  }
 
-  const cardGroup = getCardGroupById(card.id);
-  const stats = cardGroup.find('.stat-text');
+  const stats = actualCardGroup.find('.stat-text');
   
   if (statIndex >= 0 && statIndex < stats.length) {
     stats[statIndex].text(card.stats[statIndex]);
+    console.log("stats updated");
   }
 
 }
@@ -364,7 +380,7 @@ function getCardGroupById(cardId) {
   const cardOnBoard1 = SVG('#player-board').find('.card');
   const cardOnBoard2  =SVG('#other-player-board').find('.card');
   
-  // Add cards on board to player cards
+  // Add cards on board to the cards
   cardGroups.push(cardOnBoard1[0]);
   cardGroups.push(cardOnBoard2[0]);
 
@@ -466,6 +482,40 @@ function placeOpponentCard() {
   placeOnBoard(playerArea, boardAreaId, flippedCard);
 }
 
+function doppelgangerAbility(myCard, opponentCard, opponentCardGroup) {
+
+  // Check if both cards are Shadow Doppelganger
+  if (opponentCard.name === 'Shadow\nDoppelganger' 
+    && myCard.name === opponentCard.name) {
+
+      // Copy the stronger attack
+      if (opponentCard.attack > myCard.attack) {
+        myCard.attack = opponentCard.attack;
+        updateStatValue(myCard, 1);
+
+      } else {
+        console.log("I am stronger");
+        opponentCard.attack = myCard.attack;
+        updateStatValue(opponentCard, 1, opponentCardGroup);
+
+      }
+  } else {
+
+    // Check if either one of the cards is Shadow Doppelganger
+    if (opponentCard.name === 'Shadow\nDoppelganger') {
+      console.log("opponent has doppelganger");
+      opponentCard.attack = myCard.attack;
+      updateStatValue(opponentCard, 1, opponentCardGroup);
+    }
+  
+    if (myCard.name === 'Shadow\nDoppelganger') {
+      console.log("my card is doppelganger");
+      myCard.attack = opponentCard.attack;
+      updateStatValue(myCard, 1);
+    }
+  }
+}
+
 const defaultPlayer1Cards = [
   new Card('Hero', '/illustrations/Archer.png', 'Elite Archer', ['HP: 240', 'Attack: 90', 'Speed: 90'], true),
   new Card('Corruption', '/illustrations/Witch.png', 'Crazy Witch', ['HP: 300', 'Attack: 100', 'Speed: 110'], true),
@@ -473,7 +523,7 @@ const defaultPlayer1Cards = [
   new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], true),
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
+  new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
 ];
 
@@ -484,7 +534,7 @@ const defaultPlayer2Cards = [
   new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], false),
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
+  new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
@@ -495,7 +545,7 @@ let player1Cards = [
   new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], true),
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], true),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], true),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
+  new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], true),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], true)
 ];
 
@@ -507,7 +557,7 @@ let player2Cards = [
   new Card('Ethereal', '/illustrations/Fairy.png', 'Mystical Fairy', ['HP: 1000', 'Attack: 1000', 'Speed: 1000'], false),
   new Card('Hero', '/illustrations/Spells-master.png', 'Spells Master', ['HP: 300', 'Attack: 75', 'Speed: 75'], false),
   new Card('Nemesis', '/illustrations/Thief.png', 'Sneaky Thief', ['HP: 160', 'Attack: 90', 'Speed: 130'], false),
-  new Card('Corruption', '/illustrations/dark-lord-placeholder.jpg', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
+  new Card('Corruption', '/illustrations/Dark-Lord.png', 'Dark Lord', ['HP: 360', 'Attack: 130', 'Speed: 50'], false),
   new Card('Ethereal', '/illustrations/Goddess-placeholder.jpeg', 'Crying Goddess', ['HP: 400', 'Attack: 100', 'Speed: 60'], false)
 ];
 
@@ -547,17 +597,30 @@ socket.on('showdown', async cardId => {
     flippedCard.remove();
   }
 
-  //Draw the card on the opponent board
-  const cardGroup = drawCard(getCardById(cardId), 340, 0);
-  const opponentArea = SVG("#other-player").get(0); 
-  placeOnBoard(opponentArea, "other-player-board", cardGroup);
+  const opponentCard = getCardById(cardId);
+  const myCardGroup = SVG("#player-board").findOne('.card');
+
+  if (!myCardGroup) {
+    throw new Error("player card on the board not found");
+  }
+
+  const myCard = getCardById(myCardGroup.data("cardId"));
+
+   //Draw the card on the opponent board
+   const opponentCardGroup = drawCard(opponentCard, 340, 0);
+   const opponentArea = SVG("#other-player").get(0); 
+   placeOnBoard(opponentArea, "other-player-board", opponentCardGroup);
+
+
+  // Shadow Doppelganger ability
+  doppelgangerAbility(myCard, opponentCard, opponentCardGroup);
+
 
   await new Promise((resolve) => {
     startRound();
     resolve();
   });
 
-  console.log("player 2 cards: " + player2Cards.length);
   checkGameOver();
 
   // Fight button can be used again for next round
@@ -568,19 +631,10 @@ socket.on('showdown', async cardId => {
   for (const card of playerCards) {
     handleCardGroupClick(playerArea, "player-board", card);
   }
-
-
 });
 
 socket.on('reset.cards', () => {
   console.log("resetting cards:");
-  for (const card of defaultPlayer1Cards) {
-    console.log("defaultPlayer1Cards HP: " + card.HP);
-  }
-
-  for (const card of player1Cards) {
-    console.log("player1Cards HP before: " + card.HP);
-  }
 
   for (let i = 0; i < defaultPlayer1Cards.length; i++) {
     player1Cards[i].HP = defaultPlayer1Cards[i].HP;
@@ -589,8 +643,5 @@ socket.on('reset.cards', () => {
   for (let i = 0; i < defaultPlayer2Cards.length; i++) {
     player2Cards[i] = defaultPlayer2Cards[i];
   }
- 
-  for (const card of player1Cards) {
-    console.log("player1Cards HP after: " + card.HP);
-  }
+
 });

@@ -50,10 +50,7 @@ function fight(cardGroup1, cardGroup2) {
 
         // If opponent card, update player2Cards
         if (!scard.player1) {
-            console.log("scard.id: " + scard.id);
             player2Cards = player2Cards.filter(card => {
-                console.log("card id: " + card.id);
-                console.log(card.id === scard.id)
                 return card.id != scard.id
             });
 
@@ -75,10 +72,7 @@ function fight(cardGroup1, cardGroup2) {
 
                 // If opponent card, update player2Cards
                 if (!fcard.player1) {
-                    console.log("fcard.id: " + fcard.id);
                     player2Cards = player2Cards.filter(card => {
-                        console.log("card id: " + card.id);
-                        console.log(card.id === fcard.id);
                         return card.id != fcard.id
                     });
                     //Repopulate opponent deck with the right #cards
