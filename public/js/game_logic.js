@@ -77,8 +77,6 @@ function fight(cardGroup1, cardGroup2) {
                                 player2Cards = player2Cards.filter(card => {
                                     return card.id != fcard.id
                                 });
-                                //Repopulate opponent deck with the right #cards
-                                populateOpponentArea(player2Cards.length);
                             }
                         }
                         resolve();

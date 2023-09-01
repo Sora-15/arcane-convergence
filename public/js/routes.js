@@ -185,6 +185,7 @@ async function form_listener(e) {
         socket.emit('try.match');
 
     } else if (submit_id === 'win-submit') {
+        player1 = false;
         const json = await api.update_rank(data);
         const updatedUser = json.user;
         const result = json.result;

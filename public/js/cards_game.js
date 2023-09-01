@@ -327,7 +327,7 @@ function populatePlayerArea(cards) {
   
 }
 
-function populateOpponentArea(cardsNumber) {
+function populateOpponentArea() {
   const cardWidth = 100;
   const spacing = 10;
 
@@ -345,8 +345,18 @@ function populateOpponentArea(cardsNumber) {
     card.remove();
   }
 
+  console.log("player2Cards: " + player2Cards.length);
+  let cardsToDraw = player2Cards.length;
+  const cardOnOpponentBoard = SVG('#other-player-board').findOne('.card');
+
+  // If a card is on board, don't count it
+  if (cardOnOpponentBoard) {
+    console.log("removing card on board from count");
+    cardsToDraw += -1;
+  } 
+
   // Draw the right number of cards
-  for (cardsNumber; cardsNumber > 0; cardsNumber--) {
+  for (cardsToDraw; cardsToDraw > 0; cardsToDraw--) {
     const cardGroup = drawFlippedCard(x, y);
     playerArea.add(cardGroup);
     cardGroup.data('cardX', x);
@@ -434,7 +444,6 @@ function placeOnBoard(playerArea, boardAreaId, cardGroup) {
 function enlargeCard(cardGroup) {
 
   resizeCardByFactor(cardGroup, 1.5);
-  cardGroup.attr('class', 'enlarged');
 }
 
 // Function to resize the card to the original size
@@ -637,6 +646,9 @@ socket.on('receive.cards', cardsId => {
   }
 });
 
+socket.on('opponent.ready', () => {
+  placeOpponentCard();
+})
 
 socket.on('showdown', cardId => {
   let  boardArea = SVG("#other-player-board").get(0);
@@ -675,6 +687,9 @@ socket.on('showdown', cardId => {
 
       // Spells Master ability
       spellsMasterAbility(myCard, opponentCard);
+
+      //Repopulate opponent deck with the right #cards
+      populateOpponentArea();
 
       // Fight button can be used again for next round
       document.querySelector("#fight-button").disabled = false;

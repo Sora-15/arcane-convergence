@@ -52,7 +52,7 @@ function init(server) {
             
             setTimeout(function () {
                 socket.emit('request.cards');
-            }, 2000);
+            }, 2500);
         });
 
         socket.on('send.cards', cardsId => {
