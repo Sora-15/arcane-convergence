@@ -4,6 +4,12 @@ A browser-based, two-player card battle game built by Massimo Abderhalden for th
 
 Players face off with eight-card decks containing four types: **Hero**, **Corruption**, **Nemesis**, and **Ethereal**. Cards have health, attack, and speed statistics, with type-based damage modifiers and special abilities. The interface renders cards using SVG, while Socket.IO coordinates opponents and round selections.
 
+<p align="center">
+  <img src="docs/images/gameplay.png" alt="Arcane Convergence battle screen showing the player's illustrated card deck, the opponent's face-down cards, and the Fight button." width="960">
+  <br>
+  <em>The battle board, with card details enlarged on hover. Illustrations by <a href="https://www.instagram.com/tanitinyart/">@tanitinyart</a>.</em>
+</p>
+
 ## Features
 
 - Two-player matchmaking with a waiting screen.
@@ -83,7 +89,7 @@ Matchmaking maintains one global match rather than separate rooms. Spectator sup
 
 ## Author, credits, and license
 
-Created by **Massimo Abderhalden**, with some infrastructure adapted from his SA3 exercises, as noted in source comments.
+Created by **Massimo Abderhalden**, with some infrastructure adapted from my SA3 exercises, as noted in source comments.
 
 Illustrations by [@tanitinyart on Instagram](https://www.instagram.com/tanitinyart/).
 
